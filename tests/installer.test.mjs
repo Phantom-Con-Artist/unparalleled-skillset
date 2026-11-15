@@ -92,7 +92,7 @@ test('incremental installation retains prior skills, preserves instructions, and
   const own = '# Existing project\nDo not change this guidance.\n'; fs.writeFileSync(file, own);
   install({ skills: ['unparalleled-ui'] }, ctx);
   const result = install({ skills: ['unparalleled-website'] }, ctx);
-  assert.equal(result.skills.length, 2);
+  assert.deepEqual(result.skills, ['unparalleled', 'unparalleled-ui', 'unparalleled-website'], 'the core skill ships with every install');
   const text = fs.readFileSync(file, 'utf8'); assert.ok(text.startsWith(own));
   assert.ok(text.includes('unparalleled-ui/SKILL.md'));assert.ok(text.includes('unparalleled-website/SKILL.md'));
   const again = install({ skills: ['unparalleled-website'] }, ctx);assert.equal(again.files.length, 0);assert.equal(again.backupDir, null);

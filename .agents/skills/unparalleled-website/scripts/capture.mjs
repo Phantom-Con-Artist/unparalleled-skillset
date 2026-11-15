@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Capture a rendered page at review viewports and audit it for generic-template tells.
-// Usage: node scripts/capture.mjs --url <url|file> --out <dir> [--round <n>] [--viewports a,b] [--reduced-motion] [--install]
+// Usage: node scripts/capture.mjs --url <url|file> --out <dir> [--round <n>] [--viewports a,b] [--reduced-motion] [--kind website|ui] [--install]
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
@@ -18,7 +18,8 @@ export const VIEWPORTS = {
 const cacheDir = path.join(process.env.XDG_CACHE_HOME || path.join(os.homedir(), '.cache'), 'unparalleled', 'playwright');
 
 export function parseArgs(argv) {
-  const options = { round: 1, viewports: Object.keys(VIEWPORTS), reducedMotion: false, install: false };
+  // Website craft checks (scale, boxes, assets) do not apply to application screens. The kind defaults to the skill this copy ships in.
+  const options = { round: 1, viewports: Object.keys(VIEWPORTS), reducedMotion: false, install: false, kind: /unparalleled-ui/.test(fileURLToPath(import.meta.url)) ? 'ui' : 'website' };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
     const value = () => {
@@ -31,6 +32,7 @@ export function parseArgs(argv) {
     else if (flag === '--round') options.round = Number(value());
     else if (flag === '--viewports') options.viewports = value().split(',').map(name => name.trim()).filter(Boolean);
     else if (flag === '--reduced-motion') options.reducedMotion = true;
+    else if (flag === '--kind') { options.kind = value(); if (!['website', 'ui'].includes(options.kind)) throw new Error('--kind must be website or ui.'); }
     else if (flag === '--install') options.install = true;
     else throw new Error(`Unknown option: ${flag}`);
   }
@@ -73,7 +75,7 @@ function install() {
 }
 
 // Runs inside the page. Heuristics only: each finding is a prompt to justify or remove, not a verdict.
-export function auditPage() {
+export function auditPage({ kind: pageKind = 'website' } = {}) {
   const visible = el => {
     const r = el.getBoundingClientRect();
     const s = getComputedStyle(el);
@@ -192,7 +194,7 @@ export function auditPage() {
     rhythms.get(key).push(el);
   }
   const uniformSections = [...rhythms.values()].filter(group => group.length >= 3).flat();
-  if (uniformSections.length) add('uniform-section-spacing', `${uniformSections.length} sections repeat large padding; inspect information grouping and density rather than assuming uniform whitespace is authored rhythm.`, uniformSections.map(label));
+  if (uniformSections.length) add('uniform-section-spacing', `${uniformSections.length} sections share the same large padding. Even section spacing is normal on award-level sites (128px is common); check instead that the content inside varies (blueprints, density, a change of pace).`, uniformSections.map(label));
   const gradients = all.filter(el => {
     const r = el.getBoundingClientRect();
     return r.width >= 160 && r.height >= 40 && getComputedStyle(el).backgroundImage.includes('gradient(');
@@ -272,6 +274,52 @@ export function auditPage() {
   if (noise.smallTargets) add('small-targets', `${noise.smallTargets} standalone control(s) under 24x24 CSS px (WCAG 2.2 SC 2.5.8 needs size or spacing).`, smallTargets.map(label));
   if (noise.longMeasure) add('long-measure', `${noise.longMeasure} paragraph(s) wider than about 90 characters per line.`, longMeasure.map(label));
 
+  // Craft benchmarks measured on five award-level references (2026-11): largest type 83-381px, bordered boxes
+  // 0.06-0.9 per 1000px of page, 11-33 large visuals, first-view media 12-100%. Generic builds measured
+  // 64px, 4.5-6.2 boxes, 0-2 visuals and <=14%. Candidates only; the screenshots decide.
+  if (pageKind === 'website' && vw >= 1200) {
+    const pageH = document.documentElement.scrollHeight;
+    const maxType = Math.max(0, ...textEls.filter(visible).map(el => parseFloat(getComputedStyle(el).fontSize)));
+    if (maxType < 80) add('display-timid', `Largest type is ${Math.round(maxType)}px on ${Math.round(bodySize)}px body. The references set one display moment at 83-140px+ (5-9x body); scale contrast is what reads as designed.`);
+    const boxes = all.filter(el => { const s = getComputedStyle(el), r = el.getBoundingClientRect(); return parseFloat(s.borderTopWidth) > 0 && parseFloat(s.borderLeftWidth) > 0 && r.width > 80 && r.height > 40 && visible(el); });
+    const perK = boxes.length / pageH * 1000;
+    if (perK > 2) add('boxed-ui', `${boxes.length} outlined boxes (${perK.toFixed(1)} per 1000px; references 0.1-0.9). Bordered cards and panels read as a form or admin screen: group with space, rules, type and colour fields instead.`, boxes.slice(0, 12).map(label));
+    const visual = el => el.matches('img,video,canvas,picture') || (el.matches('svg') && !el.closest('button,a,label'));
+    const bigVisuals = all.filter(el => visual(el) && visible(el)).filter(el => { const r = el.getBoundingClientRect(); return r.width * r.height > vw * vh * 0.12; });
+    if (bigVisuals.length < Math.max(3, pageH / 2500)) add('asset-poor', `${bigVisuals.length} large visual(s) on a ${pageH}px page (references: 11-33). If imagery serves a ranked need, build an asset system: the real photographs at scale, generated art from product data, or a rendered loop.`);
+    // Union of every visual larger than 1% of the viewport, so a row of objects counts like one large image.
+    const vc = 8, vcols = Math.ceil(vw / vc), vrows = Math.ceil(vh / vc), vgrid = new Uint8Array(vcols * vrows);
+    for (const el of all.filter(el => visual(el) && visible(el))) {
+      const r = el.getBoundingClientRect();
+      if (r.width * r.height < vw * vh * 0.01) continue;
+      for (let y = Math.max(0, Math.floor(r.top / vc)); y < Math.min(vrows, Math.ceil(r.bottom / vc)); y++)
+        for (let x = Math.max(0, Math.floor(r.left / vc)); x < Math.min(vcols, Math.ceil(r.right / vc)); x++) vgrid[y * vcols + x] = 1;
+    }
+    const firstMedia = vgrid.reduce((sum, v) => sum + v, 0) / vgrid.length;
+    // The default opening: headline in the left half, one picture in the right half, neither spanning the view.
+    const h1el = document.querySelector('h1');
+    const bigFirst = all.filter(el => visual(el) && visible(el)).map(el => el.getBoundingClientRect()).filter(r => r.top < vh && r.bottom > 0 && r.width * r.height > vw * vh * 0.06).sort((a, b) => b.width * b.height - a.width * a.height)[0];
+    if (h1el && bigFirst) {
+      const h = h1el.getBoundingClientRect();
+      const hx = (h.left + h.right) / 2 / vw, mx = (bigFirst.left + bigFirst.right) / 2 / vw;
+      if (h.top < vh && hx < 0.45 && h.right < vw * 0.62 && mx > 0.58 && bigFirst.width < vw * 0.6 && bigFirst.top < h.bottom && bigFirst.bottom > h.top)
+        add('split-hero', 'The first view is the default split hero (headline left, picture right). None of the reference sites opens this way; choose the opening from your needs (creative-direction.md library) or record the because.');
+    }
+    if (firstMedia < 0.33) add('hero-visual-weak', `Visuals cover ${Math.round(firstMedia * 100)}% of the first view (references 37-100%). Give the opening one dominant image, object, film or generated scene, or a composed group of them.`);
+    const wire = textEls.filter(el => /\b(placeholder|image block|image \d+|img \d+)\b/i.test(el.textContent) && el.textContent.length < 80 && visible(el));
+    if (wire.length) add('wireframe-placeholder', `${wire.length} visible placeholder label(s). Placeholder slots still need art direction: composed colour field, subject, crop and a real caption; never a wireframe tag.`, wire.slice(0, 8).map(label));
+  }
+
+  if (pageKind === 'website' && vw <= 430) {
+    // Diagrams scale down with the viewport; their SVG labels often end up unreadable on phones.
+    const tiny = [...document.querySelectorAll('svg text')].filter(t => {
+      if (!t.textContent.trim() || !visible(t)) return false;
+      const m = t.getScreenCTM();
+      return m && parseFloat(getComputedStyle(t).fontSize) * Math.hypot(m.a, m.b) < 11;
+    });
+    if (tiny.length >= 5) add('diagram-labels-tiny', `${tiny.length} SVG label(s) render under 11px at ${vw}px. Give phones their own diagram (fewer labels, larger type, or a list beside it) instead of a scaled-down desktop drawing.`, tiny.slice(0, 6).map(t => t.textContent.trim().slice(0, 30)));
+  }
+
   const text = document.body.innerText;
   const emoji = text.match(/\p{Extended_Pictographic}/gu) || [];
   if (emoji.length) add('emoji', `${emoji.length} emoji or pictograph character(s) in visible text.`, [...new Set(emoji)]);
@@ -289,6 +337,25 @@ export function auditPage() {
     noise,
     findings,
   };
+}
+
+// Scroll the page with the wheel (so Lenis and ScrollTrigger run) and count elements whose transform, opacity or
+// clip-path changes between steps. Measures how alive the page is, not whether the motion is good.
+async function scrollMotion(page) {
+  const snap = () => page.evaluate(() => [...document.body.querySelectorAll('*')].map(el => { const s = getComputedStyle(el); return `${s.transform}|${s.opacity}|${s.clipPath}`; }));
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  const limit = Math.min(height, 20000), changed = new Set();
+  let prev = await snap(), scrolled = 0;
+  while (scrolled + 600 < limit) {
+    await page.mouse.wheel(0, 600);
+    scrolled += 600;
+    await page.waitForTimeout(250);
+    const cur = await snap();
+    cur.forEach((value, i) => { if (prev[i] !== undefined && prev[i] !== value) changed.add(i); });
+    prev = cur;
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  return { moved: changed.size, scrolled };
 }
 
 export async function capture(options) {
@@ -318,8 +385,13 @@ export async function capture(options) {
       page.on('pageerror', error => errors.push(error.message));
       page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
       page.on('requestfailed', request => errors.push(`Failed request: ${request.url()}`));
+      // First-load weight: every response body until the page settles, before any scrolling.
+      const loaded = [];
+      const onResponse = async response => { try { const len = Number(response.headers()['content-length'] || 0) || (await response.body()).length; loaded.push([response.url(), len]); } catch {} };
+      page.on('response', onResponse);
       await page.goto(target, { waitUntil: 'load', timeout: 30000 });
       await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+      page.off('response', onResponse);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(700);
       const suffix = options.reducedMotion ? '-reduced' : '';
@@ -327,7 +399,20 @@ export async function capture(options) {
       const full = path.join(dir, `${name}${suffix}-full.png`);
       await page.screenshot({ path: first });
       await page.screenshot({ path: full, fullPage: true });
-      report.viewports[name] = { ...VIEWPORTS[name], screenshots: { first, full }, errors, ...(await page.evaluate(auditPage)) };
+      report.viewports[name] = { ...VIEWPORTS[name], screenshots: { first, full }, errors, ...(await page.evaluate(auditPage, { kind: options.kind })) };
+      const firstBytes = loaded.reduce((sum, [, len]) => sum + len, 0);
+      report.viewports[name].firstLoadBytes = firstBytes;
+      // References load 0.1-5.4 MB before scrolling in this capture; raw photographs dropped into a page reached 18-30 MB.
+      if ((options.kind ?? 'website') === 'website' && firstBytes > 8 * 1048576) {
+        const heaviest = loaded.sort((a, b) => b[1] - a[1]).slice(0, 3).map(([url, len]) => `${url.split('/').pop().split('?')[0]} ${(len / 1048576).toFixed(1)} MB`);
+        report.viewports[name].findings.push({ kind: 'page-weight', detail: `First load is ${(firstBytes / 1048576).toFixed(1)} MB before any scrolling (references 0.1-5.4 MB; budget 8 MB, aim for under 3). Resize images to about twice their display width, convert to WebP or AVIF, add srcset and lazy-load everything below the first view (art-direction-polish.md, preparing assets).`, samples: heaviest });
+      }
+      if ((options.kind ?? 'website') === 'website' && !options.reducedMotion && VIEWPORTS[name].width >= 1200) {
+        report.viewports[name].motion = await scrollMotion(page);
+        const { moved, scrolled } = report.viewports[name].motion;
+        const perK = moved / Math.max(scrolled, 1) * 1000;
+        if (perK < 6) report.viewports[name].findings.push({ kind: 'motion-sparse', detail: `${moved} element(s) changed transform, opacity or clip during a ${scrolled}px scroll (${perK.toFixed(1)} per 1000px; references 7.8-19). Most of the page is still. If a ranked need calls for more life, build it from the product's motion signature (art-direction-polish.md); stillness can be a deliberate choice.`, samples: [] });
+      }
       await context.close();
     }
   } finally {

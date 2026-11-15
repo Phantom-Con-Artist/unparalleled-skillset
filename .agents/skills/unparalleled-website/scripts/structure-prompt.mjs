@@ -5,6 +5,8 @@
 // and what is still unknown. It never decides for the user; confirm every field
 // against their words. See references/execution-contract.md, state INTAKE.
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const args = process.argv.slice(2);
 const option = name => { const i = args.indexOf(name); return i === -1 ? undefined : args[i + 1]; };
@@ -122,10 +124,39 @@ ${unresolved.map(item => `    - ${item}`).join('\n') || '    none'}
   <state>INTAKE complete; next DISCOVER (read-only)</state>
 </task_brief>`;
 
+// Intent read from the core skill's model when it is installed beside this skill (skills root/unparalleled).
+async function intentRead(text) {
+  const engine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../unparalleled/engine/intent/index.mjs');
+  if (!fs.existsSync(engine)) return null;
+  try {
+    const { interpretBrief } = await import(pathToFileURL(engine).href);
+    const r = interpretBrief(text, { kind: kind === 'ui' ? 'ui' : kind === 'website' ? 'website' : undefined });
+    const moved = Object.entries(r.axes).filter(([, a]) => Math.abs(a.value - 0.5) >= 0.12)
+      .map(([k, a]) => `${k} ${a.value} (${a.reads_as}${a.drivers[0] ? `, from "${a.drivers[0].clause}"` : ''})`);
+    const p = r.parameters;
+    return `<intent_read model="${r.model}" note="measurement of the words; starting parameters, not decisions">
+  axes moved: ${moved.join('; ') || 'none beyond neutral'}
+  vocabulary terms: ${Object.entries(r.vocabulary_terms).map(([k, v]) => `${k}:${v}`).join(', ') || 'none'}${r.excluded_terms.length ? `; excluded: ${r.excluded_terms.join(', ')}` : ''}
+  start: ${p.theme} theme, ${p.contrast_level}; type ratio ${p.typography.ratio} on ${p.typography.base_px}px; spacing ${p.spacing.base_px}px; motion ${p.motion.profile} ${p.motion.base_duration_ms}ms
+  next: walk the design reasoning ledger (unparalleled/references/design-reasoning.md) before any brand kit
+</intent_read>`;
+  } catch { return null; }
+}
+
 if (hook) {
   if (kind === 'none') process.exit(0);
-  const context = `Unparalleled intake (generated from the user's prompt, not part of it). Use the matching skill and follow its INTAKE state: confirm or correct this brief, then DISCOVER read-only.\n${brief}`;
+  const read = await intentRead(prompt);
+  const context = `Unparalleled intake (generated from the user's prompt, not part of it). Use the matching skill and follow its INTAKE state: confirm or correct this brief, then DISCOVER read-only.\n${brief}${read ? `\n${read}` : ''}`;
   console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: context } }));
   process.exit(0);
 }
-console.log(args.includes('--json') ? JSON.stringify(intake, null, 2) : brief);
+if (args.includes('--json')) {
+  const engine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../unparalleled/engine/intent/index.mjs');
+  if (fs.existsSync(engine)) {
+    try { const { interpretBrief } = await import(pathToFileURL(engine).href); const r = interpretBrief(prompt); intake.intent = { model: r.model, axes: Object.fromEntries(Object.entries(r.axes).map(([k, a]) => [k, a.value])), vocabulary_terms: r.vocabulary_terms, excluded_terms: r.excluded_terms }; } catch { /* intent read is optional */ }
+  }
+  console.log(JSON.stringify(intake, null, 2));
+} else {
+  const read = await intentRead(prompt);
+  console.log(read ? `${brief}\n${read}` : brief);
+}

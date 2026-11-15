@@ -1,9 +1,12 @@
 {
   "name": "unparalleled",
-  "version": "1.3.0",
-  "description": "Bespoke premium UI and immersive website design skills with original direction, authored assets, human writing, and evidence-based craft review.",
+  "version": "1.4.0",
+  "description": "Design skills and engines for AI agents: an intent model that reads briefs into design parameters, a deterministic Rust/WASM design audit, a design reasoning pipeline, /unparalleled commands, and bespoke UI and website craft.",
   "type": "module",
   "exports": {
+    ".": "./lib/cli.js",
+    "./intent": "./.agents/skills/unparalleled/engine/intent/index.mjs",
+    "./audit": "./.agents/skills/unparalleled/engine/audit/index.mjs",
     "./studio": "./packages/studio-engine/src/index.mjs",
     "./studio/vite": "./packages/studio-adapters/src/vite.mjs",
     "./studio/client": "./packages/studio-agent-tools/src/client.mjs",
@@ -38,14 +41,26 @@
     "docs/installation.md",
     "guides",
     "assets",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    ".agents/shared",
+    "packages/audit/Cargo.toml",
+    "packages/audit/Cargo.lock",
+    "packages/audit/src/**",
+    "packages/audit/README.md",
+    "scripts/sync-skills.mjs",
+    "scripts/build-audit.mjs",
+    "scripts/sync-intent-model.mjs",
+    "packages/color-intelligence/training/intent/*.py",
+    "packages/color-intelligence/training/intent/*.tsv",
+    "packages/color-intelligence/training/intent/*.json",
+    "packages/color-intelligence/training/README.md"
   ],
   "workspaces": [
     "site",
     "packages/*"
   ],
   "scripts": {
-    "validate-all": "node .agents/skills/unparalleled-ui/scripts/validate-skill.mjs && node .agents/skills/unparalleled-website/scripts/validate-skill.mjs",
+    "validate-all": "node scripts/sync-skills.mjs --check && node .agents/skills/unparalleled/scripts/validate-skill.mjs && node .agents/skills/unparalleled-ui/scripts/validate-skill.mjs && node .agents/skills/unparalleled-website/scripts/validate-skill.mjs",
     "check-contrast": "node .agents/skills/unparalleled-ui/scripts/check-contrast.mjs && node .agents/skills/unparalleled-website/scripts/check-contrast.mjs",
     "cli": "node ./bin/cli.js",
     "capture": "node .agents/skills/unparalleled-website/scripts/capture.mjs",
@@ -68,7 +83,14 @@
     "site:preview": "npm run site:build && npm run dev -w site",
     "home:dev": "npm --prefix site/apps/unparalleled run dev",
     "quantum:dev": "npm --prefix site/apps/soveriegn-quantum run dev",
-    "quantum:build": "npm --prefix site/apps/soveriegn-quantum run build"
+    "quantum:build": "npm --prefix site/apps/soveriegn-quantum run build",
+    "skills:sync": "node scripts/sync-skills.mjs",
+    "audit": "node .agents/skills/unparalleled/scripts/audit.mjs",
+    "audit:build": "node scripts/build-audit.mjs",
+    "audit:test": "cargo test --manifest-path packages/audit/Cargo.toml",
+    "intent": "node .agents/skills/unparalleled/scripts/intent.mjs",
+    "intent:train": "packages/color-intelligence/.venv-train/bin/python packages/color-intelligence/training/intent/train.py && node scripts/sync-intent-model.mjs",
+    "intent:sync": "node scripts/sync-intent-model.mjs"
   },
   "keywords": [
     "agentic-skills",
@@ -78,7 +100,18 @@
     "ux-design",
     "web-design",
     "design-systems",
-    "aesthetic-philosophy"
+    "aesthetic-philosophy",
+    "design-audit",
+    "wcag",
+    "accessibility",
+    "design-tokens",
+    "color-palette",
+    "typography",
+    "sentence-embeddings",
+    "webassembly",
+    "rust",
+    "claude-code",
+    "agent-skills"
   ],
   "author": "Subhradeep Sarkar",
   "license": "MIT",

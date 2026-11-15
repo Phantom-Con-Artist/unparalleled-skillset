@@ -1,5 +1,8 @@
 # Accessibility intelligence
 
+> **1.4:** the [WCAG 2.2 checklist](../../../unparalleled/references/wcag-checklist.md) maps every criterion to an audit rule or a rendered check. `node ../unparalleled/scripts/audit.mjs` covers the static half.
+
+
 Accessibility means people with visual, hearing, motor, cognitive and situational limitations can perceive, operate and understand the product. It is a floor that every other discipline respects from the first decision, not a final audit. **WCAG 2.2 Level AA** is the target unless the user or a law requires more.
 
 ## What the discipline decides

@@ -66,6 +66,31 @@ The installer copies skills and adds managed routing notes. It preserves unrelat
 
 </details>
 
+## Commands
+
+Type these in Claude Code (or name them in any agent that reads skills):
+
+| Command | Does |
+| --- | --- |
+| `/unparalleled upgrade ./site` | Measure, diagnose, re-direct with your approval, rebuild and verify an existing site or UI |
+| `/unparalleled polish ./site` | Raise craft without changing identity: type scale, rhythm, contrast, motion safety, copy |
+| `/unparalleled audit ./site` | Report only: deterministic audit plus rendered review |
+| `/unparalleled intent "calm cyberpunk, ultra professional"` | Read a brief into design axes, terms, the typical palette to beat, cliché warnings, fonts and parameters |
+| `/unparalleled brandkit "<brief>"` | Run the design reasoning ledger to tokens, type, rhythm, motion and voice |
+| `/unparalleled palette`, `copy`, `motion`, `brief`, `review` | Focused passes on one discipline, intake only, or presenting evidence |
+
+The same engines run from the terminal with no setup:
+
+```bash
+npx github:Phantom-Con-Artist/unparalleled-skillset intent "warm ceramics studio, slightly playful"
+npx github:Phantom-Con-Artist/unparalleled-skillset audit ./site --capture evidence/captures/round-1 --strict
+npx github:Phantom-Con-Artist/unparalleled-skillset brandkit "<brief>" --name "Product" --out-dir brand
+```
+
+**Intent model.** A static sentence embedding distilled from a sentence transformer, with linear heads trained on 8,000 measured caption-to-palette pairs (PAT), project-authored anchors and teacher distillation. It reads modifiers ("ultra", "slightly", "not too", "avoid") and returns eleven axes (lightness, chroma, temperature, contrast, hue spread, energy, formality, density, expressiveness, technicality, era) with the words that moved each, plus Google Fonts candidates and starting parameters for type scale, spacing rhythm, negative space and motion. It needs no dependencies and runs offline. Its evaluation is in the model manifest and [training/README.md](packages/color-intelligence/training/README.md).
+
+**Audit.** Rust compiled to WebAssembly: contrast (WCAG 2.2 + APCA), type scale fit, rhythm, color discipline, motion safety in CSS and JavaScript (Lenis, GSAP, Barba), static WCAG checks, copy clarity and negative space measured from screenshots. Same input, same report. [What it checks →](packages/audit/README.md)
+
 ## Two skills, one design discipline
 
 | | Unparalleled Website | Unparalleled UI |
@@ -81,22 +106,23 @@ Each skill is independently installable and includes its own references, templat
 
 ```mermaid
 flowchart LR
-  A[Your prompt] --> B[Prompt architect subagent]
+  A[Your prompt] --> B[Prompt architect subagent + intent model]
   B --> C[High-performance prompt]
   C --> D[product.md + vocabulary]
-  D --> E[design.md]
+  D --> R[Design reasoning ledger → brand kit]
+  R --> E[design.md]
   E --> F[design.html]
   F --> G{Playwright + your review}
   G -- No: refine --> E
   G -- Yes --> H[Build]
-  H --> I{Playwright: matches design.md?}
+  H --> I{Audit + Playwright: matches design.md and brand kit?}
   I -- No: refine --> H
   I -- Yes --> J[Your review → delivery]
 ```
 
 `design.md` is written in a fixed order, one professional discipline per section: brand personality, **color** (through the Color Intelligence Layer), **typography**, **spatial and layout**, **negative space**, **visual assets** (2D image and vector, or 3D through Blender), components, UX and information architecture, responsive, motion, accessibility (WCAG 2.2 AA) and conversion. Each discipline has its own reference with the standards to fetch, **allowed practice** and **banned practice**. Negative space governs them all: every element must earn its place.
 
-Two reviews work together at each gate. The **inner loop** renders, measures and repairs with Playwright: `check-design-sync.mjs` proves a page implements design.md's tokens, fonts and noise budget, and `capture.mjs` flags template tells and visual noise. The **outer loop** brings design.html, and later the working product, to you. A "no" always returns to refinement. Local fixes inherit the approved design.
+Two reviews work together at each gate. The **inner loop** renders, measures and repairs with Playwright: `check-design-sync.mjs` proves a page implements design.md's tokens, fonts and noise budget, and `capture.mjs` flags template tells, visual noise and, on public pages, the craft gap to award-level sites (timid display type, boxed layouts, missing assets, a weak opening visual). The **outer loop** brings design.html, and later the working product, to you. A "no" always returns to refinement. Local fixes inherit the approved design.
 
 Shapes are chosen per role. Pills, rounded components, square edges and other forms are available when they fit the product and task. Scores and scripts help compare decisions; accessibility, rendered behavior and your approval remain separate checks.
 
@@ -104,7 +130,7 @@ Shapes are chosen per role. Pills, rounded components, square edges and other fo
 
 `packages/color-intelligence` is an offline palette engine with a local MCP server. It turns aesthetic terms into role-based palettes, keeps your brand colors locked, and certifies the declared text and UI pairs against WCAG 2.2 (with APCA as supplementary guidance).
 
-**Status: local alpha (`0.2.0a1`, Apache-2.0).** Vendored from the Color Engine workspace at commit `b453653`. It is offline at runtime and needs no API keys or network. The bundled model has 117 aesthetic terms with 185 aliases and a catalog of 238 palettes. Its 37 runtime tests pass, including a real MCP stdio round trip. What it does not do yet: its aesthetic similarity scores are uncalibrated, and no bundled palette has an independent human aesthetic approval. Certificates cover only the declared role pairs, not a whole page.
+**Status: local alpha (`0.3.0a1`, Apache-2.0).** Imported in full from the Color Engine project (research, training and data included). Free-form briefs now route through the intent model when no vocabulary term matches. It is offline at runtime and needs no API keys or network. The bundled model has 117 aesthetic terms with 185 aliases and a catalog of 238 palettes. Its 37 runtime tests pass, including a real MCP stdio round trip. What it does not do yet: its aesthetic similarity scores are uncalibrated, and no bundled palette has an independent human aesthetic approval. Certificates cover only the declared role pairs, not a whole page.
 
 ```bash
 npm run color:setup    # Python 3.11+: builds packages/color-intelligence/.venv and registers the MCP server in .mcp.json
@@ -157,8 +183,13 @@ A browser is needed for rendered review. Blender/MCP, image generation and motio
 | [Unparalleled manual](guides/unparalleled.md) | Installation, useful prompts, brand-kit review, progressive work, local fixes and validation tools |
 | [Studio manual](guides/studio.md) | Page picking, agent connection, Vite, MCP, source patches, references and recovery |
 | [Installation reference](docs/installation.md) | Command options, discovery paths, updates, backups and optional prompt hook |
-| [Design measurements](.agents/skills/unparalleled-website/references/design-measurements.md) | Color diagnostics, type scales, layout, motion and performance criteria |
-| [Changelog](CHANGELOG.md) | What changed in 1.2.0 |
+| [Design intelligence](.agents/skills/unparalleled-website/references/intelligence/README.md) | Standards, allowed and banned practice per discipline |
+| [Design reasoning ledger](.agents/skills/unparalleled/references/design-reasoning.md) | The nine-step reasoning an agent completes before a brand kit |
+| [Motion engineering](.agents/skills/unparalleled/references/motion-engineering.md) | Lenis, GSAP ScrollTrigger, SplitText, scroll-driven CSS, page transitions, reduced motion |
+| [Copy and positioning](.agents/skills/unparalleled/references/copy-positioning.md) | Naming, headline, value statement, CTA and plain language |
+| [WCAG 2.2 checklist](.agents/skills/unparalleled/references/wcag-checklist.md) | Every criterion mapped to an audit rule or a rendered check |
+| [Architecture](docs/ARCHITECTURE.md) | Repository map, pipeline and engines |
+| [Changelog](CHANGELOG.md) | What changed in 1.4.0 |
 
 ## Development
 

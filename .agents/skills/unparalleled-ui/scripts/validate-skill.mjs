@@ -20,7 +20,7 @@ try {
     if (!frontmatter[1].split(/\r?\n/).includes(`name: ${name}`)) errors.push('Frontmatter name must match the skill directory.');
     if (!/^description:\s*\S/m.test(frontmatter[1])) errors.push('Missing description.');
   }
-  const required = ['references', 'workflows', 'templates', 'scripts'];
+  const required = name === 'unparalleled' ? ['references', 'commands', 'scripts', 'engine', 'templates'] : ['references', 'workflows', 'templates', 'scripts'];
   for (const dir of required) {
     const location = path.join(skillDir, dir);
     if (!fs.existsSync(location) || !fs.statSync(location).isDirectory() || !fs.readdirSync(location).length) {

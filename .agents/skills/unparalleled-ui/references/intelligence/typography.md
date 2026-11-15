@@ -1,5 +1,8 @@
 # Typography intelligence
 
+> **1.4:** the intent read's `parameters.typography` gives a starting ratio, base, display `clamp()`, line heights, tracking and measure, each with its rule. `fonts` lists Google Fonts candidates retrieved against human-rated expressive tags. Decide in ledger step 5 ([design reasoning](../../../unparalleled/references/design-reasoning.md)). `node ../unparalleled/scripts/audit.mjs --css … --expect brandkit.json` measures scale fit, size count, line height, minimum size and fluid display sizes.
+
+
 Most of an interface is text. Typography is the product's voice and its reading infrastructure, so a professional decides the typeface, pairing, scale, spacing, measure, numerals and loading together, then tests them on the product's real words.
 
 ## What the discipline decides

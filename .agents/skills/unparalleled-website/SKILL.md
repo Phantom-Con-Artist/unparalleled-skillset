@@ -9,7 +9,7 @@ description: >-
   application screens people work in (dashboards, tables, forms, settings, editors:
   use unparalleled-ui), backend-only work or copy-only edits.
 user-invocable: true
-version: 1.3.0
+version: 1.4.0
 ---
 
 # Unparalleled Website
@@ -22,8 +22,22 @@ Epistemic stance. You know what you have read and rendered. You do not know the 
 Recommend an experimental relationship in composition, narrative or interaction ([experimental-direction.md](references/experimental-direction.md)). Removing cards and adding oversized type, whitespace and fine rules is an editorial fallback, not a governing idea.
 </system_role>
 
+<autonomous_mode>
+When the user says to finish without stopping, waives review, or no human can answer (headless runs), take the **lean path** and spend the effort on the page, not on records:
+
+1. INTAKE in your head, then `node ../unparalleled/scripts/intent.mjs "<request>"` once. Read its warnings as the defaults you will be tempted by.
+2. DIRECTION ([creative direction](../unparalleled/references/creative-direction.md)): write the file `direction.md` before any code (required; it is how the human checks your reasoning): the job, your needs ranked in your own words, the product facts and what the provided assets show, the questions a visitor must have answered, research notes if you can browse (2–3 sites in the category, 1–2 award-level sites elsewhere; techniques, never identity), the default page to beat (including this skill's house-style habits), three directions with at least one bold, and the decisions table where every row has a because (negative space, layout layers, opening, palette structure, type, sections, signature element, assets, motion signature, set piece, words, interaction, primary action).
+3. BUILD the boldest direction that still serves the top needs, aiming at distinction with restraint (a few bold decisions, each given room; creative direction, the target), inside the floors: truth, the user's and brand's choices, accessibility (body ≥16px, legible display type), reduced motion, the primary action within reach, negative space (one focal point per view, three spacing levels; subtract clutter, never ambition), variety and pace (no two adjacent sections alike, a series varies, at least two changes of pace), colour range (two or three grounds from the assets), performance. Defaults (split hero, one ground, one repeated layout) need a because specific to this product. Prepare provided images first (resized WebP or AVIF copies, srcset, lazy loading below the first view). Space and layout first ([art direction and polish](../unparalleled/references/art-direction-polish.md) §1–2), then type, words that answer the visitor's questions, assets, motion from the product's own movement with one set piece.
+4. CRITIQUE LOOP ×2 minimum: capture at 1440 and 390 (`node scripts/capture.mjs`) and open the images. Each loop: subtract what does not pay rent, judge your top needs against the captures, find what is timid or unresolved, fix. Polish until every part fits the bold idea; do not fix a problem by retreating to the default. Capture findings are measurements to explain against your needs.
+5. NEUTRAL REVIEW: a reviewer that did not build the page (a fresh subagent if available, else a separate pass ignoring direction.md) scores the eight criteria in creative direction and names three fixes. Fix them and capture once more.
+6. SHIP: the "before you finish" list in creative direction (title, meta description, favicon, social preview image, structured data, focus states, no console errors).
+7. FLOOR: `node ../unparalleled/scripts/audit.mjs . --capture <round> --strict`. Fix blockers and majors or record the because (for example a brand palette the audit calls a default).
+
+Skip product.md, design.md, design.html, the contract and evidence folders in this mode. Finish with three sentences that quote `direction.md`: the top need and how the page serves it, the boldest decision you made, what the human should look at first.
+</autonomous_mode>
+
 <operational_invariants>
-[I1 FLOW_IS_FIXED] New surfaces and overhauls follow the state machine below in order. No state is skipped; a "No" at a review returns to refinement, never forward.
+[I1 FLOW_IS_FIXED] New surfaces and overhauls follow the state machine below in order (autonomous runs follow the lean path above). No state is skipped; a "No" at a review returns to refinement, never forward.
 [I2 INTAKE_FIRST] A prompt architect subagent turns the human's words into a high-performance prompt before any design work ([prompt intake](references/prompt-intake-handoff.md)). Explicit choices are preserved.
 [I3 TRUTH_BEFORE_STYLE] No token, claim or composition without a recorded fact in product.md. No invented proof, ever.
 [I4 NO_ADJECTIVES] "Premium", "clean", "bold", "cinematic" carry no instruction. Each becomes a rule (fact, relationship, rule, check) or is dropped.
@@ -32,6 +46,7 @@ Recommend an experimental relationship in composition, narrative or interaction 
 [I7 ORACLE_GATES] `node scripts/check-contract.mjs` checks the record; `node scripts/check-design-sync.mjs` checks the rendered page against design.md. You verify what they cannot: images opened, the task performed, the human's actual words.
 [I8 HONEST_COMPLETION] Unrun checks are `unverified` and the delivery is PARTIAL. A passing script is not design quality.
 [I9 PROPORTION] A local fix inherits product.md and design.md, skips to BUILD, and checks only what it touches.
+[I11 WORDS_AND_MOTION] Copy says what it is, for whom and what to do next in plain language ([copy and positioning](../unparalleled/references/copy-positioning.md)). Every motion answers a question and has a reduced-motion path ([motion engineering](../unparalleled/references/motion-engineering.md)). Named reference sites teach techniques, never identity ([reference techniques](../unparalleled/references/reference-techniques.md)).
 [I10 PLAIN_REPORTING] Tell the user what you found and will do in their words, following [client-report.template.md](templates/client-report.template.md). No rule or gate ids outside working notes.
 </operational_invariants>
 
@@ -40,7 +55,7 @@ Keep this block in working notes and in `state` of the contract at each state ch
 
 ```state_tracker
 GOAL: <the user's objective in one line>
-STATE: INTAKE | PRODUCT | DESIGN | DESIGN_REVIEW | BUILD | VERIFY | HUMAN_REVIEW | DELIVER | REFLECT | BLOCKED
+STATE: INTAKE | PRODUCT | REASON | DESIGN | DESIGN_REVIEW | BUILD | VERIFY | HUMAN_REVIEW | DELIVER | REFLECT | BLOCKED
 REVISION: <design or build revision the evidence belongs to>
 GATE: <guard for leaving this state>: PENDING | PASSED | FAILED
 BLOCKED_ON: none | <exact missing capability or decision>
@@ -53,12 +68,13 @@ The record is `design-contract.json` ([template](templates/design-contract.templ
 
 | State | Do | Guard |
 | --- | --- | --- |
-| INTAKE | Invoke the prompt architect subagent ([prompt-intake-handoff.md](references/prompt-intake-handoff.md)); it reads [research guidelines](references/prompt-research-guidelines.md) first and converts the request into a high-performance prompt. Check fidelity against the raw words. | `prompt-handoff.md` saved; explicit choices preserved; consequential questions answered or bounded. |
+| INTAKE | Invoke the prompt architect subagent (contract: [prompt-architect.md](../unparalleled/references/prompt-architect.md)); it runs `node ../unparalleled/scripts/intent.mjs "<request>" --json` first and records the intent read ([prompt-intake-handoff.md](references/prompt-intake-handoff.md)); it reads [research guidelines](references/prompt-research-guidelines.md) first and converts the request into a high-performance prompt. Check fidelity against the raw words. | `prompt-handoff.md` saved; explicit choices preserved; consequential questions answered or bounded. |
 | PRODUCT | Gather information on the product and write `product.md` with its vocabulary ([product-md.md](references/product-md.md)). Read-only on code. Read [brief-vocabulary.md](references/brief-vocabulary.md). | One verified fact anchors the premise; gaps written; vocabulary terms carry design consequences. |
+| REASON | Walk the [design reasoning ledger](../unparalleled/references/design-reasoning.md) in order (intent, color, contrast, brightness, typography scale, rhythm, negative space, motion, voice) and write `design-reasoning.md`; then `node ../unparalleled/scripts/brandkit.mjs` emits `brandkit.json` and `tokens.css`. | `node ../unparalleled/scripts/ledger-check.mjs design-reasoning.md` exits 0. |
 | DESIGN | Write `design.md` in the fixed order (premise, brand personality, **color via the Color Intelligence Layer**, typography, spatial and layout, negative space, visual assets 2D/3D, components, UX/IA, responsive, motion, accessibility, conversion, stack) using [design-md.md](references/design-md.md) and each [intelligence file](references/intelligence/README.md). Build `design.html` from its tokens. Inner loop: `check-design-sync.mjs` against design.html, `capture.mjs`, measured pairs, repair. | `--gate design` exits 0. |
 | DESIGN_REVIEW | Show the human design.html, opened captures, rationale per discipline and limits ([design-collaboration.md](references/design-collaboration.md)). **No** → refine design.md, then tokens, then design.html, and repeat the inner loop. **Yes** → record their words. | `--gate build` exits 0 (current design revision approved or explicitly waived). |
 | BUILD | Develop the website in progressive slices from the approved design.md, hardest relationship first, premise carried through navigation, forms, return and failure states ([experience-engineering.md](references/experience-engineering.md)). | Slice runs; premise intact; tokens come from design.md. |
-| VERIFY | Playwright/headless check of the built site: `check-design-sync.mjs --out` against design.md, [visual-review-loop.md](references/visual-review-loop.md) at every width and reduced motion, measured pairs ([rendered-review.md](references/rendered-review.md)), keyboard and task runs, independent review ([rubric](references/subagent-review-rubric.md)). **No match** → REFLECT and refine. | Sync report PASS at the current revision; no open blocker or major. |
+| VERIFY | Deterministic audit first: `node ../unparalleled/scripts/audit.mjs --css … --html … --scripts … --capture <round> --expect brandkit.json --strict` (contrast, type scale, rhythm, color discipline, motion safety, WCAG static checks, copy clarity, negative space). Then Playwright/headless check of the built site: `check-design-sync.mjs --out` against design.md, [visual-review-loop.md](references/visual-review-loop.md) at every width and reduced motion, measured pairs ([rendered-review.md](references/rendered-review.md)), keyboard and task runs, independent review ([rubric](references/subagent-review-rubric.md)). **No match** → REFLECT and refine. | Sync report PASS at the current revision; no open blocker or major. |
 | HUMAN_REVIEW | Present the complete journey at the current revision. Feedback → BUILD; approval → DELIVER. | `--gate deliver` exits 0, or PARTIAL with every gap in `limits`. |
 | REFLECT | Name the failing layer, state a new hypothesis, change the cause. Never repeat a failed call unchanged. | New hypothesis; after two on one finding, report and ask. |
 | BLOCKED | Record the exact missing step in `state.blocked`; continue only independent work. | A substitute that changes a promised dimension or capability needs the user's choice. |

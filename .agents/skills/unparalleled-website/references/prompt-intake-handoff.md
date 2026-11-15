@@ -1,5 +1,8 @@
 # Prompt architect intake and handoff
 
+> **1.4:** the architect follows the full contract in [prompt-architect.md](../../unparalleled/references/prompt-architect.md): it runs `node ../unparalleled/scripts/intent.mjs "<request>" --json` first, grounds every abstract word through the five pillars, and adds the intent read, copy brief and motion brief to the handoff. After the handoff, the main agent walks the [design reasoning ledger](../../unparalleled/references/design-reasoning.md) before design.md.
+
+
 ## Required first step
 
 When this skill activates for a new human task, the main agent invokes one dedicated prompt architect subagent before design or implementation. The architect first reads [prompt-research-guidelines.md](prompt-research-guidelines.md), then reads the exact request and relevant prior choices. Supply this material unchanged, with the applicable skill and existing design record. Do not ask the architect to implement, preselect a visual direction or delegate further.

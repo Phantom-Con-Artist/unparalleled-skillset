@@ -1,5 +1,8 @@
 # Negative space intelligence
 
+> **1.4:** negative space is measured. The audit reads first-view screenshots for ink coverage, empty-cell share, side-margin balance and whitespace-band regularity, and compares coverage with the brand kit's band (`negative_space.first_view_ink_coverage`). Decide the band in ledger step 7.
+
+
 **This is the governing discipline.** Negative space (white space) is the deliberate absence of content: the room around and between elements. Used well, it reduces visual noise, groups related things, isolates the one thing that matters and makes reading effortless. Every other discipline adds something to the page; this one decides what the page can afford to carry.
 
 The objective is **signal over noise**: every visible element must earn its place, and every gap must say something (these belong together; this is separate; look here).

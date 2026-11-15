@@ -1,5 +1,8 @@
 # Conversion intelligence
 
+> **1.4:** words convert when they are understood. Use [copy and positioning](../../../unparalleled/references/copy-positioning.md) for name treatment, headline, value statement, CTA and plain language. The audit's `copy/*` rules measure buzzwords, reading grade, vague CTAs and outreach metadata.
+
+
 Conversion is the share of people who complete the action the page or screen exists for: enquire, buy, sign up, book, download, finish a task. A professional makes that action clear, easy and trustworthy, and removes friction, without manipulating people. In an app (**App UI**), conversion is task completion: the person finishes the job correctly and confidently.
 
 ## What the discipline decides

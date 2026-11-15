@@ -57,7 +57,7 @@ test('update refuses when nothing is installed and keeps the recorded skill sele
   assert.throws(() => box.run('update'), /No Unparalleled installation found/);
   box.run('install', 'ui', '--no-config');
   const result = box.run('update', '--json');
-  assert.deepEqual(result.results[0].skills, ['unparalleled-ui']);
+  assert.deepEqual(result.results[0].skills, ['unparalleled', 'unparalleled-ui']);
   assert.ok(!fs.existsSync(path.join(box.projectDir, '.agents/skills/unparalleled-website')), 'update does not add skills the user did not install');
 });
 

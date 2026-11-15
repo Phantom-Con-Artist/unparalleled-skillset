@@ -67,6 +67,8 @@ for (const skill of ['unparalleled-ui', 'unparalleled-website']) {
     const dir = temporary(t);
     const copy = path.join(dir, skill);
     fs.cpSync(path.join(root, '.agents/skills', skill), copy, { recursive: true });
+    // Installs always carry the core skill beside the discipline skill; its references are linked.
+    fs.cpSync(path.join(root, '.agents/skills/unparalleled'), path.join(dir, 'unparalleled'), { recursive: true });
     const checker = path.join(copy, 'scripts/validate-skill.mjs');
     assert.equal(run(checker).status, 0);
     const entry = path.join(copy, 'SKILL.md');

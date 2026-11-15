@@ -1,5 +1,8 @@
 # Motion intelligence
 
+> **1.4:** patterns for Lenis inertia scroll, GSAP ScrollTrigger and SplitText, CSS scroll-driven animations, View Transitions, Barba/Taxi and Remotion are in [motion engineering](../../../unparalleled/references/motion-engineering.md), with the reduced-motion behavior for each. The audit checks CSS and JS motion safety (`motion/*`, `interaction`).
+
+
 Motion explains change: where something came from, where it went, what caused it, what depends on it. A professional writes down why each animation exists, chooses timing and easing for its meaning and distance, keeps it fast and interruptible, and provides an equivalent for people who reduce motion.
 
 ## What the discipline decides

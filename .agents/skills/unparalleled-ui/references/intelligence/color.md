@@ -1,5 +1,8 @@
 # Color intelligence
 
+> **1.4:** start from the intent read (`node ../unparalleled/scripts/intent.mjs "<brief>" --json`). Its `color_engine_request` holds the vocabulary terms the brief's words matched, excluded terms and the theme, ready for `generate_palette`. The engine now reads free-form briefs through the intent model and reports its `route`. MCP also offers `interpret_brief`. Record the reasoning in ledger steps 2–4 ([design reasoning](../../../unparalleled/references/design-reasoning.md)).
+
+
 Color sets mood, hierarchy, meaning and legibility at the same time. A professional picks colors from evidence (the product, its materials, an existing identity, the personality traits) and then proves every foreground/background pair readable. This step runs through the **Color Intelligence Layer**, an offline engine that turns aesthetic terms into role-based palettes and certifies declared pairs against WCAG 2.2.
 
 ## What the discipline decides

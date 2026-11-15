@@ -1,5 +1,8 @@
 # Human, specific writing
 
+> **1.4:** for public pages, the five lines (name treatment, headline, value statement, CTA, proof) and the plain-language targets are in [copy and positioning](../../unparalleled/references/copy-positioning.md).
+
+
 Write as someone who knows the product and respects the reader's time. Establish the speaker, audience, desired action, and evidence before drafting. Sound personal through accurate observation and a clear point of view, not manufactured intimacy.
 
 ## Language bans

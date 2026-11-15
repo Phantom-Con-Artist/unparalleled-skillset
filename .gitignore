@@ -16,6 +16,7 @@ build/
 # Local documentation and Studio design/review notes
 /docs/*
 !/docs/installation.md
+!/docs/ARCHITECTURE.md
 /*[Hh]andoff*.md
 /prompt-research/
 .unparalleled/studio/
@@ -79,3 +80,13 @@ site/design/soveriegn-quantum/textures/*.png
 /packages/color-intelligence/*.egg-info/
 /packages/color-intelligence/local_data/
 /.mcp.json
+
+# Rust build output and ML training environments / caches
+/packages/audit/target/
+/packages/color-intelligence/.venv-train/
+/packages/color-intelligence/training/cache/
+/packages/color-intelligence/data/raw/*.parquet
+
+# Local session handoff notes (not shared)
+/Session.md
+.playwright-mcp/
