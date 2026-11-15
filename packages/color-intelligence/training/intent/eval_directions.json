@@ -1,0 +1,43 @@
+{
+  "policy": "Held-out directional expectations. No phrase here appears in lexicon.tsv. Authored by the project to test generalization to unseen vibe words; passing them shows the model moves the right way, not that humans agree with its magnitudes.",
+  "scale": "0-1 axis values; 'gt'/'lt' compare against the threshold.",
+  "cases": [
+    {"text": "blade runner city at night", "expect": {"lightness": ["lt", 0.4], "chroma": ["gt", 0.5], "technicality": ["gt", 0.6]}},
+    {"text": "neo tokyo arcade", "expect": {"lightness": ["lt", 0.45], "chroma": ["gt", 0.6], "energy": ["gt", 0.6]}},
+    {"text": "hyper polished corporate identity", "expect": {"formality": ["gt", 0.7], "expressiveness": ["lt", 0.4]}},
+    {"text": "tax accounting practice", "expect": {"formality": ["gt", 0.65], "chroma": ["lt", 0.45]}},
+    {"text": "hedge fund", "expect": {"formality": ["gt", 0.7], "energy": ["lt", 0.5]}},
+    {"text": "candy shop", "expect": {"chroma": ["gt", 0.6], "formality": ["lt", 0.35], "lightness": ["gt", 0.55]}},
+    {"text": "children's toy store", "expect": {"chroma": ["gt", 0.65], "formality": ["lt", 0.3]}},
+    {"text": "minimal japanese tea house", "expect": {"density": ["lt", 0.35], "chroma": ["lt", 0.35], "energy": ["lt", 0.35]}},
+    {"text": "funeral home", "expect": {"energy": ["lt", 0.35], "formality": ["gt", 0.6], "chroma": ["lt", 0.4]}},
+    {"text": "skateboard brand", "expect": {"energy": ["gt", 0.6], "formality": ["lt", 0.35]}},
+    {"text": "quantum computing lab", "expect": {"technicality": ["gt", 0.7], "era": ["gt", 0.65]}},
+    {"text": "farmhouse kitchen", "expect": {"technicality": ["lt", 0.3], "temperature": ["gt", 0.6]}},
+    {"text": "stock trading terminal", "expect": {"density": ["gt", 0.65], "technicality": ["gt", 0.7]}},
+    {"text": "luxury watchmaker", "expect": {"formality": ["gt", 0.7], "chroma": ["lt", 0.4]}},
+    {"text": "hospital patient portal", "expect": {"formality": ["gt", 0.6], "lightness": ["gt", 0.6], "energy": ["lt", 0.4]}},
+    {"text": "rave flyer", "expect": {"energy": ["gt", 0.7], "chroma": ["gt", 0.7]}},
+    {"text": "monastery", "expect": {"energy": ["lt", 0.3], "era": ["lt", 0.4]}},
+    {"text": "gritty urban graffiti", "expect": {"formality": ["lt", 0.3], "energy": ["gt", 0.6]}},
+    {"text": "zen garden", "expect": {"energy": ["lt", 0.25], "density": ["lt", 0.35]}},
+    {"text": "glowing electric magenta", "expect": {"chroma": ["gt", 0.7], "lightness": ["lt", 0.55]}},
+    {"text": "ivory paper and charcoal ink", "expect": {"chroma": ["lt", 0.3], "lightness": ["gt", 0.55]}},
+    {"text": "warm terracotta and clay", "expect": {"temperature": ["gt", 0.65], "technicality": ["lt", 0.35]}},
+    {"text": "icy glacier blue", "expect": {"temperature": ["lt", 0.35]}},
+    {"text": "1920s speakeasy", "expect": {"era": ["lt", 0.3], "lightness": ["lt", 0.45]}},
+    {"text": "victorian apothecary", "expect": {"era": ["lt", 0.25], "technicality": ["lt", 0.35]}},
+    {"text": "spaceship cockpit hud", "expect": {"technicality": ["gt", 0.75], "era": ["gt", 0.7], "lightness": ["lt", 0.4]}},
+    {"text": "wedding invitation", "expect": {"formality": ["gt", 0.55], "expressiveness": ["gt", 0.5], "energy": ["lt", 0.5]}},
+    {"text": "open source documentation", "expect": {"technicality": ["gt", 0.6], "expressiveness": ["lt", 0.4]}},
+    {"text": "punk zine", "expect": {"formality": ["lt", 0.2], "contrast": ["gt", 0.65]}},
+    {"text": "calm meditation app", "expect": {"energy": ["lt", 0.3], "chroma": ["lt", 0.45]}}
+  ],
+  "modifier_orderings": [
+    {"axis": "energy", "ascending": ["slightly playful", "playful", "extremely playful"]},
+    {"axis": "formality", "ascending": ["somewhat professional", "professional", "ultra professional"]},
+    {"axis": "chroma", "ascending": ["a touch of neon", "neon", "super neon"]},
+    {"axis": "lightness", "ascending": ["very dark", "dark", "not dark"]},
+    {"axis": "density", "ascending": ["very spacious", "spacious", "not spacious"]}
+  ]
+}

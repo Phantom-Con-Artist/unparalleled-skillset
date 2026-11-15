@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "color-intelligence-layer"
-version = "0.2.0a1"
+version = "0.3.0a1"
 description = "Color analysis and palette generation for AI design agents."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -59,4 +59,4 @@ where = ["."]
 include = ["color_engine*"]
 
 [tool.setuptools.package-data]
-color_engine = ["resources/*.json", "resources/*.npz", "resources/*LICENSE.txt"]
+color_engine = ["resources/*.json", "resources/*.npz", "resources/*LICENSE.txt", "resources/intent/*"]

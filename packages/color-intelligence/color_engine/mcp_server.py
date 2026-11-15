@@ -64,6 +64,14 @@ def create_server(db_path=None):
         return result(app().capabilities)
 
     @server.tool(annotations=read)
+    def interpret_brief(brief: str) -> ToolResult:
+        """Read a free-form design brief into eleven design axes (lightness, chroma, temperature, contrast,
+        hue spread, energy, formality, density, expressiveness, technicality, era) with the clauses that drove
+        each, vocabulary terms for generate_palette, excluded terms and the typical palette (the default to beat, not a recommendation). Handles modifiers such as
+        "ultra", "slightly" and "not too". Values are starting parameters, not human ratings."""
+        return result(app().interpret, brief)
+
+    @server.tool(annotations=read)
     def vocabulary(query: str = '') -> ToolResult:
         """Find supported aesthetic terms, aliases, descriptor proxies and limitations."""
         return result(app().vocabulary, query)

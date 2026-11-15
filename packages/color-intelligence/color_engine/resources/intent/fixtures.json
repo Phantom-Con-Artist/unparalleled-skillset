@@ -1,0 +1,273 @@
+[
+ {
+  "text": "ultra professional cyberpunk",
+  "tokens": [
+   10093,
+   1664,
+   15947,
+   13295,
+   7956
+  ],
+  "embedding_head": [
+   -0.014263,
+   -0.007888,
+   -0.170366,
+   -0.2385,
+   -0.163383,
+   0.093454,
+   0.148821,
+   -0.003208
+  ],
+  "axes": {
+   "lightness": 0.25,
+   "chroma": 0.691,
+   "temperature": 0.083,
+   "contrast": 0.958,
+   "hue_spread": 0.394,
+   "energy": 0.626,
+   "formality": 0.615,
+   "density": 0.782,
+   "expressiveness": 0.625,
+   "technicality": 1.0,
+   "era": 1.0
+  },
+  "terms": {
+   "cyberpunk": 1.215
+  },
+  "excluded": []
+ },
+ {
+  "text": "calm cyberpunk, avoid maximalism",
+  "tokens": [
+   4481,
+   15947,
+   13295,
+   7956,
+   16,
+   3474,
+   28166,
+   1970
+  ],
+  "embedding_head": [
+   -0.214808,
+   -0.032354,
+   -0.063483,
+   -0.252094,
+   -0.025455,
+   -0.085052,
+   0.15568,
+   -0.110814
+  ],
+  "axes": {
+   "lightness": 0.405,
+   "chroma": 0.563,
+   "temperature": 0.307,
+   "contrast": 0.5,
+   "hue_spread": 0.526,
+   "energy": 0.461,
+   "formality": 0.42,
+   "density": 0.545,
+   "expressiveness": 0.571,
+   "technicality": 0.783,
+   "era": 0.78
+  },
+  "terms": {
+   "cyberpunk": 0.53
+  },
+  "excluded": [
+   "maximalism"
+  ]
+ },
+ {
+  "text": "a slightly playful bakery with warm light",
+  "tokens": [
+   43,
+   2627,
+   17384,
+   17118,
+   1013,
+   3016,
+   1428
+  ],
+  "embedding_head": [
+   -0.069247,
+   0.037614,
+   -0.082865,
+   -0.091266,
+   0.340067,
+   0.271962,
+   -0.023992,
+   0.166059
+  ],
+  "axes": {
+   "lightness": 0.812,
+   "chroma": 0.575,
+   "temperature": 0.724,
+   "contrast": 0.429,
+   "hue_spread": 0.482,
+   "energy": 0.516,
+   "formality": 0.322,
+   "density": 0.422,
+   "expressiveness": 0.578,
+   "technicality": 0.291,
+   "era": 0.491
+  },
+  "terms": {
+   "warm": 0.687,
+   "playful": 0.118
+  },
+  "excluded": []
+ },
+ {
+  "text": "neon, not too dark",
+  "tokens": [
+   15237,
+   16,
+   1031,
+   1211,
+   1607
+  ],
+  "embedding_head": [
+   -0.197157,
+   0.29699,
+   -0.009731,
+   -0.117966,
+   0.148767,
+   -0.089652,
+   -0.096809,
+   0.082929
+  ],
+  "axes": {
+   "lightness": 0.703,
+   "chroma": 0.883,
+   "temperature": 0.503,
+   "contrast": 0.565,
+   "hue_spread": 0.69,
+   "energy": 0.848,
+   "formality": 0.266,
+   "density": 0.563,
+   "expressiveness": 0.765,
+   "technicality": 0.622,
+   "era": 0.719
+  },
+  "terms": {
+   "neon": 0.623
+  },
+  "excluded": [
+   "dark",
+   "midnight"
+  ]
+ },
+ {
+  "text": "Ultra-professional fintech dashboard \u2014 dense, technical",
+  "tokens": [
+   10093,
+   17,
+   1664,
+   9352,
+   14013,
+   23929,
+   523,
+   8748,
+   16,
+   3093
+  ],
+  "embedding_head": [
+   0.057858,
+   -0.06446,
+   -0.149101,
+   -0.43876,
+   -0.078083,
+   0.058097,
+   0.076822,
+   0.044298
+  ],
+  "axes": {
+   "lightness": 0.471,
+   "chroma": 0.415,
+   "temperature": 0.128,
+   "contrast": 0.993,
+   "hue_spread": 0.28,
+   "energy": 0.65,
+   "formality": 1.0,
+   "density": 0.946,
+   "expressiveness": 0.014,
+   "technicality": 1.0,
+   "era": 1.0
+  },
+  "terms": {
+   "technical": 0.778
+  },
+  "excluded": []
+ },
+ {
+  "text": "zen garden",
+  "tokens": [
+   15735,
+   2877
+  ],
+  "embedding_head": [
+   0.132523,
+   0.152801,
+   -0.034282,
+   -0.088847,
+   0.131715,
+   0.088325,
+   -0.00261,
+   -0.003063
+  ],
+  "axes": {
+   "lightness": 0.861,
+   "chroma": 0.486,
+   "temperature": 0.69,
+   "contrast": 0.35,
+   "hue_spread": 0.295,
+   "energy": 0.23,
+   "formality": 0.32,
+   "density": 0.334,
+   "expressiveness": 0.485,
+   "technicality": 0.013,
+   "era": 0.474
+  },
+  "terms": {
+   "zen": 0.374
+  },
+  "excluded": []
+ },
+ {
+  "text": "caf\u00e9 2077 neo-tokyo",
+  "tokens": [
+   6674,
+   18849,
+   1587,
+   8259,
+   17,
+   4528
+  ],
+  "embedding_head": [
+   0.2745,
+   0.00498,
+   -0.02617,
+   -0.022403,
+   0.067148,
+   0.154968,
+   -0.17505,
+   0.045373
+  ],
+  "axes": {
+   "lightness": 0.438,
+   "chroma": 0.469,
+   "temperature": 0.645,
+   "contrast": 0.576,
+   "hue_spread": 0.205,
+   "energy": 0.429,
+   "formality": 0.57,
+   "density": 0.379,
+   "expressiveness": 0.566,
+   "technicality": 0.623,
+   "era": 0.712
+  },
+  "terms": {},
+  "excluded": []
+ }
+]

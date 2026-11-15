@@ -1,0 +1,10 @@
+{
+  "embeddings.i8": "9f3ca52e2f9a1e1e3eeef10f43dc0d2bf1be6ecd2f5ae465fdc0ea90861520af",
+  "embeddings.scale.f32": "5dd524594294666d80015cc9c4dba800b13f971bf8c180f4ef6a12f301f4317a",
+  "fixtures.json": "fd209366bc2c52545caae3054af5159850766f3157668d57fdeadd5fb2ca7757",
+  "fonts.json": "cf3ee3c48642e85324834c7fa631fddea1606ce2b171b988b91f1e1cd7b6808a",
+  "heads.bin": "193eb954659af6727e3cf3cf4aac6db7057a2e4665c17d6afff257bf0f3fedf5",
+  "manifest.json": "ef883b5ed1fea054a731ccc069651e65f554c9d1096f9573af0d166e3b7fa137",
+  "terms.json": "dd5b2829f6da9ff566e75359591bd67c510113b74b0f0060debf531eaac36676",
+  "vocab.txt": "7039169b5d11e3b0a132984a485013b5d4a686d3179e78a992066b16bf9caa23"
+}

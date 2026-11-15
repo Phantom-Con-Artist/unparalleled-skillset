@@ -15,7 +15,7 @@ class ColorIntelligenceLayer:
         self.catalog.close()
 
     def capabilities(self):
-        return {'version': '0.2.0a1', 'transport': 'local stdio', 'model': {k: v for k, v in self.model.manifest.items() if k not in ('vocabulary', 'stop_words')},
+        return {'version': '0.3.0a1', 'transport': 'local stdio', 'model': {k: v for k, v in self.model.manifest.items() if k not in ('vocabulary', 'stop_words')},
                 'vocabulary': {'canonical_terms': len(self.model.terms), 'alias_entries': sum(len(t['aliases']) for t in self.model.terms.values()), 'recognized_names': len(self.model.aliases)},
                 'catalog': self.catalog.stats(), 'network_required': False,
                 'verification': 'Opaque sRGB role-pair contrast only; aesthetic scores are uncalibrated.'}
@@ -26,17 +26,54 @@ class ColorIntelligenceLayer:
         return {'version': self.model.ontology['version'], 'terms': [row for row in self.model.terms.values()
                 if query.casefold() in ' '.join([row['term'], *row['aliases']]).casefold()]}
 
+    def interpret(self, brief):
+        """Free-form brief → eleven design axes, vocabulary terms and the typical palette for the brief (intent model; diagnostic, the default to beat)."""
+        from .intent import get_model, AXES
+        model = get_model()
+        res = model.interpret(brief)
+        return {'schema_version': '1.0-alpha', 'model': model.manifest['version'],
+                'axes': res['axes'], 'clauses': res['clauses'], 'vocabulary_terms': res['terms']['tokens'],
+                'excluded_terms': res['terms']['excluded'], 'term_matches': res['terms']['matches'],
+                'typical_palette': model.raw_palette(res['vector']), 'evaluation': model.manifest.get('evaluation'),
+                'limits': ['Color axes learned from measured PAT palettes; other axes from project-authored anchors and teacher distillation.',
+                           'Starting parameters for design reasoning, not human ratings or decisions.']}
+
     def generate(self, tokens=None, brief=None, theme='dark', font_size_px=16, font_weight=400,
                  level='AA', apca=True, locked_roles=None, allow_background_adjustments=True):
-        query, interpretation = self.model.resolve(tokens, brief)
-        raw = self.model.predict_raw(query)
+        route = 'exact vocabulary (pat-ridge-1)'
+        try:
+            query, interpretation = self.model.resolve(tokens, brief)
+            raw = self.model.predict_raw(query)
+        except ValueError as exc:
+            # Briefs without an exact vocabulary alias ("ultra professional fintech", "neo-tokyo arcade") used to
+            # fail here. The intent model reads them through sentence embeddings instead, and says so.
+            if not brief or 'No supported positive aesthetic terms' not in str(exc):
+                raise
+            from .intent import get_model
+            intent = get_model()
+            res = intent.interpret(brief)
+            matched = res['terms']['tokens']
+            if matched:
+                query, interpretation = self.model.resolve(matched, None)
+                raw = self.model.predict_raw(query)
+                route = 'intent model terms (embedding match) → pat-ridge-1'
+            else:
+                raw = intent.raw_palette(res['vector'])
+                query = None
+                route = 'intent model palette head (no vocabulary term within threshold)'
+            interpretation = {**(interpretation if matched else {'terms': {}, 'excluded_terms': [], 'unknown_terms': [], 'mappings': []}),
+                              'intent_matches': res['terms']['matches'], 'intent_excluded': res['terms']['excluded'],
+                              'brief_parser': 'intent-1 clause parser with sentence-embedding term match', 'human_validated': False}
         result = constrain(raw, theme, font_size_px, font_weight, level, apca, locked_roles, allow_background_adjustments)
-        embedding = query @ self.model.arrays['components'].T
-        norm = math.sqrt(float(embedding @ embedding))
-        palette_embedding = self.model.embedding(list(result['roles'].values())[:5])
-        score = float(embedding @ palette_embedding / max(norm, 1e-15))
+        if query is not None:
+            embedding = query @ self.model.arrays['components'].T
+            norm = math.sqrt(float(embedding @ embedding))
+            palette_embedding = self.model.embedding(list(result['roles'].values())[:5])
+            score = float(embedding @ palette_embedding / max(norm, 1e-15))
+        else:
+            score = None
         return {'schema_version': '1.0-alpha', 'status': result['certificate']['status'], **result,
-                'interpretation': interpretation, 'raw_model_palette': raw, 'theme': theme,
+                'interpretation': interpretation, 'route': route, 'raw_model_palette': raw, 'theme': theme,
                 'semantic_match': {'similarity': score, 'range': [-1, 1], 'calibrated': False,
                     'method': 'cosine(linear inverse palette embedding, weighted descriptor SVD)',
                     'meaning': 'Experimental relative affinity; not probability, beauty or human agreement.'},

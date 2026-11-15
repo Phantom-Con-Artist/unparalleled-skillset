@@ -1,0 +1,178 @@
+# Unparalleled intent anchors. PROJECT-AUTHORED design hypotheses, not human ratings.
+# Values 0-9 (0 = low end, 9 = high end, 4.5 neutral); '-' = this phrase says nothing about the axis.
+# Axes  L lightness (dark→light canvas) · C chroma (muted→saturated) · T temperature (cool→warm)
+#       K contrast (soft→stark) · S hue spread (monochrome→polychrome)
+#       E energy (still→kinetic) · F formality (casual→formal) · D density (airy→dense)
+#       X expressiveness (restrained→ornamental/expressive) · H technicality (handmade/organic→technical/digital)
+#       R era (heritage→futuristic)
+# phrase	L	C	T	K	S	E	F	D	X	H	R
+cyberpunk	1	8	3	8	6	8	3	7	8	9	9
+neon	2	9	-	8	6	8	2	-	8	8	8
+neon signs at night	1	9	-	9	6	7	2	-	8	7	7
+synthwave	1	8	5	7	6	7	2	-	8	7	7
+vaporwave	6	6	4	4	7	5	1	-	8	6	6
+ultra professional	6	2	4	6	2	2	9	5	1	6	5
+professional	6	3	4	6	2	3	8	5	2	6	5
+corporate	6	3	3	5	2	3	8	5	2	5	4
+enterprise software	6	2	3	5	2	3	8	7	1	8	6
+executive boardroom	4	2	4	6	1	2	9	4	2	4	3
+trustworthy bank	6	3	3	6	2	2	9	5	2	5	3
+law firm	6	2	4	6	1	1	9	4	2	3	2
+consulting firm	6	2	4	6	2	3	8	5	2	5	5
+minimal	8	1	-	5	1	2	6	1	1	5	6
+minimalist	8	1	-	5	1	2	6	1	1	5	6
+brutalist	7	2	-	9	2	5	3	6	6	6	5
+brutalism	7	2	-	9	2	5	3	6	6	6	5
+swiss design	8	3	-	8	2	3	7	4	3	6	4
+editorial	8	2	5	7	2	3	7	4	5	3	3
+magazine	8	4	5	7	4	5	5	5	6	3	4
+luxury	2	2	6	6	1	2	9	2	5	3	3
+quiet luxury	7	1	6	3	1	1	8	2	3	2	3
+opulent	2	5	7	6	3	3	8	5	9	2	2
+premium	3	2	5	6	2	2	8	3	4	5	5
+elegant	6	2	5	5	2	2	8	3	5	3	3
+sophisticated	5	2	5	5	2	2	8	3	5	4	4
+playful	8	8	6	5	8	8	1	5	8	3	5
+whimsical	8	7	6	4	8	7	1	5	9	2	4
+childlike	8	9	6	5	9	8	0	5	8	2	4
+fun	8	8	6	5	8	8	1	5	7	4	5
+calm	7	2	4	3	2	1	5	2	2	4	5
+serene	8	2	4	2	2	1	5	1	2	3	5
+peaceful	8	2	4	2	2	1	5	2	2	3	5
+tranquil spa	8	2	5	2	2	1	5	1	2	1	4
+meditative	7	1	4	2	1	0	5	1	2	2	4
+energetic	7	8	7	7	7	9	3	6	7	5	6
+bold	5	8	6	9	5	8	4	6	7	5	6
+loud	6	9	6	9	7	9	2	7	8	5	6
+aggressive	2	8	6	9	5	9	3	7	7	6	6
+dramatic	1	5	5	9	3	7	5	4	7	5	5
+cinematic	1	4	5	8	3	6	5	3	7	6	5
+moody	1	3	4	6	2	3	5	3	5	4	4
+dark mode	1	3	3	7	3	-	-	-	-	7	6
+dark	1	-	-	-	-	-	-	-	-	-	-
+light and airy	9	2	-	3	2	2	-	1	2	-	-
+airy	9	2	-	3	-	2	-	1	2	-	-
+bright	8	7	6	-	6	6	-	-	-	-	-
+pastel	8	4	5	2	7	4	2	-	5	3	5
+soft	8	3	5	2	4	2	4	3	3	3	-
+muted	5	1	-	3	3	2	6	-	2	-	-
+desaturated	5	0	-	3	-	-	-	-	2	-	-
+vibrant	7	9	6	6	8	8	3	-	7	-	-
+saturated	-	9	-	6	-	7	-	-	6	-	-
+monochrome	-	0	-	8	0	3	7	-	2	-	-
+black and white	5	0	-	9	0	3	7	-	3	-	-
+high contrast	-	-	-	9	-	6	-	-	-	-	-
+low contrast	-	-	-	2	-	2	-	-	-	-	-
+accessible	7	-	-	8	-	-	6	-	-	-	-
+warm	-	5	9	-	-	5	-	-	-	2	-
+cool	-	4	1	-	-	3	-	-	-	6	-
+earthy	5	3	8	4	3	3	4	4	4	1	2
+organic	6	3	7	3	3	3	3	4	4	0	3
+natural	6	3	6	4	3	3	4	4	3	1	3
+handmade	7	3	7	4	4	4	2	5	6	0	2
+artisanal	6	3	7	4	4	3	4	4	6	0	2
+rustic	5	3	8	4	3	3	3	5	5	0	1
+vintage	6	4	7	4	4	4	4	5	6	2	1
+retro	6	6	7	5	6	6	3	5	7	4	2
+nostalgic	6	4	7	3	4	3	4	4	5	3	1
+heritage	5	3	6	5	3	2	7	4	5	2	0
+classic	6	3	5	6	3	2	7	4	4	3	1
+antique	5	3	7	4	3	2	6	5	6	1	0
+art deco	2	4	6	8	3	4	8	5	9	4	1
+art nouveau	6	4	6	4	5	3	6	6	9	1	1
+bauhaus	8	8	5	8	6	5	5	4	6	6	3
+memphis design	8	9	6	7	9	8	1	6	9	4	4
+futuristic	2	6	2	8	4	6	5	4	6	9	9
+sci-fi	1	6	2	8	4	6	4	5	6	9	9
+space	1	4	2	8	3	3	5	3	5	8	8
+technical	3	3	3	7	3	4	6	7	2	9	7
+engineering tool	3	3	3	7	3	4	6	8	1	9	7
+developer tool	1	4	3	7	3	4	5	7	2	9	7
+terminal	1	5	3	8	2	4	4	8	2	9	6
+data dashboard	5	4	4	7	5	4	6	8	2	9	6
+fintech	5	5	4	7	4	5	7	6	3	8	7
+crypto	1	8	4	8	6	7	3	6	6	9	9
+ai startup	6	5	4	6	4	6	5	4	4	8	8
+saas	7	5	4	6	4	5	6	5	3	7	7
+startup	7	6	5	6	5	7	4	5	5	7	7
+clinical	9	2	2	5	2	2	8	4	1	7	6
+medical	8	3	3	6	3	2	8	5	1	7	6
+healthcare	8	4	4	6	3	3	7	5	2	6	6
+wellness	8	3	6	3	3	2	4	3	3	2	5
+eco friendly	7	4	6	4	4	4	4	4	4	2	6
+sustainable	7	3	6	4	3	3	5	4	4	2	6
+solarpunk	8	6	7	4	6	6	3	5	6	4	9
+industrial	4	3	5	7	3	5	5	6	4	7	3
+utilitarian	6	2	4	7	2	4	6	6	1	7	5
+raw concrete	5	1	4	6	1	3	5	5	3	5	4
+grunge	3	4	6	6	4	7	1	7	7	2	3
+punk	2	7	6	9	5	9	0	7	8	3	4
+gothic	1	3	4	8	2	4	6	6	8	2	1
+noir	1	1	3	9	1	3	6	4	6	4	2
+mysterious	1	3	3	6	2	3	5	3	6	5	5
+romantic	8	5	7	3	4	3	5	4	7	1	2
+feminine	8	5	7	3	5	4	5	4	7	2	4
+masculine	3	3	4	7	3	5	6	5	4	6	4
+youthful	8	8	6	6	7	8	1	5	7	5	7
+gen z	7	9	6	7	8	9	0	6	8	7	8
+kids	8	9	6	6	9	8	0	5	8	2	5
+festive	6	8	8	6	8	8	2	6	8	2	3
+celebratory	7	8	7	6	8	8	3	6	8	3	5
+tropical	7	8	8	5	8	7	1	5	7	1	5
+coastal	8	4	4	3	4	3	4	3	3	2	4
+oceanic	5	5	1	4	4	4	4	4	4	3	5
+forest	3	4	5	5	3	3	4	5	4	0	3
+botanical	7	4	6	4	5	3	4	5	6	0	3
+desert	7	4	9	4	3	3	4	3	4	1	3
+autumn	5	5	9	5	4	4	4	5	5	1	2
+winter	8	2	1	4	2	2	5	3	3	4	4
+midnight	0	3	2	6	2	3	5	3	4	6	6
+sunset	6	7	8	5	6	5	3	4	6	2	4
+gold and black	1	4	7	8	2	3	8	3	6	4	3
+scandinavian	9	2	5	4	2	2	6	2	2	2	5
+nordic	9	2	3	4	2	2	6	2	2	3	5
+japandi	8	1	6	3	2	1	6	1	2	1	4
+zen	8	1	5	3	1	0	6	1	1	1	4
+wabi sabi	6	1	6	3	1	1	5	2	3	0	1
+cozy	6	4	8	3	4	2	2	5	4	1	3
+friendly	8	6	6	4	6	5	2	4	5	3	5
+approachable	8	5	6	4	5	4	3	4	4	3	5
+serious	4	2	4	7	2	2	8	5	1	6	4
+calm cyberpunk	1	6	3	7	5	3	4	4	6	9	9
+dense information	-	-	-	-	-	4	6	9	2	8	-
+spacious	8	-	-	-	-	2	6	1	2	-	-
+generous whitespace	9	-	-	-	-	2	7	0	2	-	-
+packed	-	-	-	-	-	7	3	9	5	-	-
+cluttered	-	6	-	5	7	8	1	9	7	-	-
+clean	8	2	-	5	2	2	6	2	1	6	6
+modern	7	4	4	6	3	5	5	3	3	7	7
+contemporary	7	4	4	6	3	5	6	3	3	6	7
+timeless	6	2	5	6	2	2	7	3	3	3	3
+experimental	5	7	5	8	7	8	1	5	9	7	8
+avant garde	4	6	5	9	6	8	3	5	9	6	8
+award winning	-	-	-	-	-	7	-	-	7	-	-
+immersive	2	5	-	7	-	7	-	3	7	7	7
+kinetic	-	6	-	7	-	9	-	-	7	-	-
+still	-	-	-	-	-	0	-	2	-	-	-
+quiet	7	2	-	3	2	1	5	2	2	-	-
+gentle	8	3	6	2	3	1	4	3	3	2	-
+rugged	4	3	6	7	3	6	3	6	5	2	2
+outdoorsy	5	4	6	5	4	6	2	5	4	1	4
+sporty	7	8	5	8	6	9	3	6	6	6	7
+athletic	6	8	5	8	5	9	3	6	5	6	7
+gaming	1	9	4	8	7	9	1	7	8	8	8
+music festival	2	9	6	8	8	9	0	7	9	5	7
+record label	2	6	6	8	5	7	3	5	8	5	5
+architecture studio	7	1	5	7	1	3	7	2	4	5	5
+creative agency	6	6	5	7	5	7	3	4	8	6	7
+portfolio	7	4	5	6	4	5	4	3	6	5	6
+museum	7	2	5	6	2	2	7	3	5	3	2
+fashion house	8	2	5	8	2	4	8	2	7	3	5
+streetwear	3	6	5	9	5	8	1	6	8	5	7
+ceramics studio	7	3	7	4	3	3	3	4	5	0	2
+coffee roastery	5	4	8	5	4	4	3	5	5	1	3
+bakery	8	4	8	4	4	4	2	5	5	0	3
+restaurant	4	4	8	6	4	4	5	4	6	1	3
+government service	8	3	3	7	3	2	8	5	0	5	4
+nonprofit	8	5	6	5	5	4	5	5	3	3	5
+education	8	6	5	6	6	5	5	5	4	4	5

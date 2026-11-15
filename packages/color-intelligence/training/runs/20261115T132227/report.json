@@ -1,0 +1,671 @@
+{
+  "run": "20261115T132227",
+  "student": "minishlab/potion-base-8M",
+  "teacher": "BAAI/bge-base-en-v1.5",
+  "dim": 128,
+  "pca_energy": 0.8045,
+  "tokenizer_parity": 1.0,
+  "alpha": {
+    "teacher": [
+      3,
+      0.5053271212741117
+    ],
+    "student": [
+      3,
+      0.46693928904145376
+    ]
+  },
+  "distillation_pool": 10310,
+  "pat_color_axes_spearman": {
+    "n_test": 820,
+    "tfidf_baseline": {
+      "lightness": 0.3299,
+      "chroma": 0.2377,
+      "temperature": 0.3708,
+      "contrast": 0.1774,
+      "hue_spread": 0.2398,
+      "mean": 0.2711
+    },
+    "teacher": {
+      "lightness": 0.4174,
+      "chroma": 0.4001,
+      "temperature": 0.5405,
+      "contrast": 0.2905,
+      "hue_spread": 0.3279,
+      "mean": 0.3953
+    },
+    "student_without_distillation": {
+      "lightness": 0.3687,
+      "chroma": 0.3812,
+      "temperature": 0.4848,
+      "contrast": 0.2389,
+      "hue_spread": 0.2649,
+      "mean": 0.3477
+    },
+    "student_distilled": {
+      "lightness": 0.3709,
+      "chroma": 0.3844,
+      "temperature": 0.4878,
+      "contrast": 0.2396,
+      "hue_spread": 0.2686,
+      "mean": 0.3503
+    },
+    "tfidf_coverage": 0.724390243902439
+  },
+  "heldout_anchor_mae": {
+    "tfidf_baseline": {
+      "lightness": 0.2128,
+      "chroma": 0.2082,
+      "temperature": 0.1329,
+      "contrast": 0.1963,
+      "hue_spread": 0.182,
+      "energy": 0.2325,
+      "formality": 0.2089,
+      "density": 0.1596,
+      "expressiveness": 0.2275,
+      "technicality": 0.2408,
+      "era": 0.193,
+      "mean": 0.2004
+    },
+    "teacher": {
+      "lightness": 0.1528,
+      "chroma": 0.1429,
+      "temperature": 0.1054,
+      "contrast": 0.1488,
+      "hue_spread": 0.1489,
+      "energy": 0.1369,
+      "formality": 0.119,
+      "density": 0.1247,
+      "expressiveness": 0.1387,
+      "technicality": 0.1291,
+      "era": 0.115,
+      "mean": 0.1335
+    },
+    "student_distilled": {
+      "lightness": 0.1618,
+      "chroma": 0.1582,
+      "temperature": 0.1122,
+      "contrast": 0.157,
+      "hue_spread": 0.1639,
+      "energy": 0.1695,
+      "formality": 0.1417,
+      "density": 0.142,
+      "expressiveness": 0.1644,
+      "technicality": 0.16,
+      "era": 0.141,
+      "mean": 0.1526
+    },
+    "neutral_baseline_mae": 0.2152
+  },
+  "palette": {
+    "metric": "mean one-to-one OKLab matching distance \u00d7100 (lower is better)",
+    "intent_student": 17.565,
+    "pat_ridge_1_shipped": 17.725,
+    "mean_palette": 19.05
+  },
+  "directional": {
+    "pass_rate": 0.8358,
+    "passed": 56,
+    "total": 67,
+    "modifier_orderings_passed": 4,
+    "modifier_orderings_total": 5,
+    "cases": [
+      {
+        "text": "blade runner city at night",
+        "axis": "lightness",
+        "expect": "lt 0.4",
+        "value": 0.344,
+        "pass": true
+      },
+      {
+        "text": "blade runner city at night",
+        "axis": "chroma",
+        "expect": "gt 0.5",
+        "value": 0.517,
+        "pass": true
+      },
+      {
+        "text": "blade runner city at night",
+        "axis": "technicality",
+        "expect": "gt 0.6",
+        "value": 0.6,
+        "pass": false
+      },
+      {
+        "text": "neo tokyo arcade",
+        "axis": "lightness",
+        "expect": "lt 0.45",
+        "value": 0.448,
+        "pass": true
+      },
+      {
+        "text": "neo tokyo arcade",
+        "axis": "chroma",
+        "expect": "gt 0.6",
+        "value": 0.656,
+        "pass": true
+      },
+      {
+        "text": "neo tokyo arcade",
+        "axis": "energy",
+        "expect": "gt 0.6",
+        "value": 0.748,
+        "pass": true
+      },
+      {
+        "text": "hyper polished corporate identity",
+        "axis": "formality",
+        "expect": "gt 0.7",
+        "value": 1.0,
+        "pass": true
+      },
+      {
+        "text": "hyper polished corporate identity",
+        "axis": "expressiveness",
+        "expect": "lt 0.4",
+        "value": 0.048,
+        "pass": true
+      },
+      {
+        "text": "tax accounting practice",
+        "axis": "formality",
+        "expect": "gt 0.65",
+        "value": 1.0,
+        "pass": true
+      },
+      {
+        "text": "tax accounting practice",
+        "axis": "chroma",
+        "expect": "lt 0.45",
+        "value": 0.235,
+        "pass": true
+      },
+      {
+        "text": "hedge fund",
+        "axis": "formality",
+        "expect": "gt 0.7",
+        "value": 0.746,
+        "pass": true
+      },
+      {
+        "text": "hedge fund",
+        "axis": "energy",
+        "expect": "lt 0.5",
+        "value": 0.215,
+        "pass": true
+      },
+      {
+        "text": "candy shop",
+        "axis": "chroma",
+        "expect": "gt 0.6",
+        "value": 0.673,
+        "pass": true
+      },
+      {
+        "text": "candy shop",
+        "axis": "formality",
+        "expect": "lt 0.35",
+        "value": 0.059,
+        "pass": true
+      },
+      {
+        "text": "candy shop",
+        "axis": "lightness",
+        "expect": "gt 0.55",
+        "value": 0.728,
+        "pass": true
+      },
+      {
+        "text": "children's toy store",
+        "axis": "chroma",
+        "expect": "gt 0.65",
+        "value": 0.67,
+        "pass": true
+      },
+      {
+        "text": "children's toy store",
+        "axis": "formality",
+        "expect": "lt 0.3",
+        "value": 0.114,
+        "pass": true
+      },
+      {
+        "text": "minimal japanese tea house",
+        "axis": "density",
+        "expect": "lt 0.35",
+        "value": 0.077,
+        "pass": true
+      },
+      {
+        "text": "minimal japanese tea house",
+        "axis": "chroma",
+        "expect": "lt 0.35",
+        "value": 0.148,
+        "pass": true
+      },
+      {
+        "text": "minimal japanese tea house",
+        "axis": "energy",
+        "expect": "lt 0.35",
+        "value": 0.0,
+        "pass": true
+      },
+      {
+        "text": "funeral home",
+        "axis": "energy",
+        "expect": "lt 0.35",
+        "value": 0.125,
+        "pass": true
+      },
+      {
+        "text": "funeral home",
+        "axis": "formality",
+        "expect": "gt 0.6",
+        "value": 0.735,
+        "pass": true
+      },
+      {
+        "text": "funeral home",
+        "axis": "chroma",
+        "expect": "lt 0.4",
+        "value": 0.166,
+        "pass": true
+      },
+      {
+        "text": "skateboard brand",
+        "axis": "energy",
+        "expect": "gt 0.6",
+        "value": 0.757,
+        "pass": true
+      },
+      {
+        "text": "skateboard brand",
+        "axis": "formality",
+        "expect": "lt 0.35",
+        "value": 0.296,
+        "pass": true
+      },
+      {
+        "text": "quantum computing lab",
+        "axis": "technicality",
+        "expect": "gt 0.7",
+        "value": 0.863,
+        "pass": true
+      },
+      {
+        "text": "quantum computing lab",
+        "axis": "era",
+        "expect": "gt 0.65",
+        "value": 0.871,
+        "pass": true
+      },
+      {
+        "text": "farmhouse kitchen",
+        "axis": "technicality",
+        "expect": "lt 0.3",
+        "value": 0.0,
+        "pass": true
+      },
+      {
+        "text": "farmhouse kitchen",
+        "axis": "temperature",
+        "expect": "gt 0.6",
+        "value": 0.907,
+        "pass": true
+      },
+      {
+        "text": "stock trading terminal",
+        "axis": "density",
+        "expect": "gt 0.65",
+        "value": 0.668,
+        "pass": true
+      },
+      {
+        "text": "stock trading terminal",
+        "axis": "technicality",
+        "expect": "gt 0.7",
+        "value": 0.81,
+        "pass": true
+      },
+      {
+        "text": "luxury watchmaker",
+        "axis": "formality",
+        "expect": "gt 0.7",
+        "value": 0.964,
+        "pass": true
+      },
+      {
+        "text": "luxury watchmaker",
+        "axis": "chroma",
+        "expect": "lt 0.4",
+        "value": 0.304,
+        "pass": true
+      },
+      {
+        "text": "hospital patient portal",
+        "axis": "formality",
+        "expect": "gt 0.6",
+        "value": 0.649,
+        "pass": true
+      },
+      {
+        "text": "hospital patient portal",
+        "axis": "lightness",
+        "expect": "gt 0.6",
+        "value": 0.539,
+        "pass": false
+      },
+      {
+        "text": "hospital patient portal",
+        "axis": "energy",
+        "expect": "lt 0.4",
+        "value": 0.305,
+        "pass": true
+      },
+      {
+        "text": "rave flyer",
+        "axis": "energy",
+        "expect": "gt 0.7",
+        "value": 0.877,
+        "pass": true
+      },
+      {
+        "text": "rave flyer",
+        "axis": "chroma",
+        "expect": "gt 0.7",
+        "value": 0.757,
+        "pass": true
+      },
+      {
+        "text": "monastery",
+        "axis": "energy",
+        "expect": "lt 0.3",
+        "value": 0.019,
+        "pass": true
+      },
+      {
+        "text": "monastery",
+        "axis": "era",
+        "expect": "lt 0.4",
+        "value": 0.319,
+        "pass": true
+      },
+      {
+        "text": "gritty urban graffiti",
+        "axis": "formality",
+        "expect": "lt 0.3",
+        "value": 0.25,
+        "pass": true
+      },
+      {
+        "text": "gritty urban graffiti",
+        "axis": "energy",
+        "expect": "gt 0.6",
+        "value": 0.718,
+        "pass": true
+      },
+      {
+        "text": "zen garden",
+        "axis": "energy",
+        "expect": "lt 0.25",
+        "value": 0.23,
+        "pass": true
+      },
+      {
+        "text": "zen garden",
+        "axis": "density",
+        "expect": "lt 0.35",
+        "value": 0.334,
+        "pass": true
+      },
+      {
+        "text": "glowing electric magenta",
+        "axis": "chroma",
+        "expect": "gt 0.7",
+        "value": 0.719,
+        "pass": true
+      },
+      {
+        "text": "glowing electric magenta",
+        "axis": "lightness",
+        "expect": "lt 0.55",
+        "value": 0.58,
+        "pass": false
+      },
+      {
+        "text": "ivory paper and charcoal ink",
+        "axis": "chroma",
+        "expect": "lt 0.3",
+        "value": 0.216,
+        "pass": true
+      },
+      {
+        "text": "ivory paper and charcoal ink",
+        "axis": "lightness",
+        "expect": "gt 0.55",
+        "value": 0.623,
+        "pass": true
+      },
+      {
+        "text": "warm terracotta and clay",
+        "axis": "temperature",
+        "expect": "gt 0.65",
+        "value": 0.915,
+        "pass": true
+      },
+      {
+        "text": "warm terracotta and clay",
+        "axis": "technicality",
+        "expect": "lt 0.35",
+        "value": 0.0,
+        "pass": true
+      },
+      {
+        "text": "icy glacier blue",
+        "axis": "temperature",
+        "expect": "lt 0.35",
+        "value": 0.052,
+        "pass": true
+      },
+      {
+        "text": "1920s speakeasy",
+        "axis": "era",
+        "expect": "lt 0.3",
+        "value": 0.566,
+        "pass": false
+      },
+      {
+        "text": "1920s speakeasy",
+        "axis": "lightness",
+        "expect": "lt 0.45",
+        "value": 0.845,
+        "pass": false
+      },
+      {
+        "text": "victorian apothecary",
+        "axis": "era",
+        "expect": "lt 0.25",
+        "value": 0.465,
+        "pass": false
+      },
+      {
+        "text": "victorian apothecary",
+        "axis": "technicality",
+        "expect": "lt 0.35",
+        "value": 0.424,
+        "pass": false
+      },
+      {
+        "text": "spaceship cockpit hud",
+        "axis": "technicality",
+        "expect": "gt 0.75",
+        "value": 0.978,
+        "pass": true
+      },
+      {
+        "text": "spaceship cockpit hud",
+        "axis": "era",
+        "expect": "gt 0.7",
+        "value": 0.816,
+        "pass": true
+      },
+      {
+        "text": "spaceship cockpit hud",
+        "axis": "lightness",
+        "expect": "lt 0.4",
+        "value": 0.519,
+        "pass": false
+      },
+      {
+        "text": "wedding invitation",
+        "axis": "formality",
+        "expect": "gt 0.55",
+        "value": 0.458,
+        "pass": false
+      },
+      {
+        "text": "wedding invitation",
+        "axis": "expressiveness",
+        "expect": "gt 0.5",
+        "value": 0.697,
+        "pass": true
+      },
+      {
+        "text": "wedding invitation",
+        "axis": "energy",
+        "expect": "lt 0.5",
+        "value": 0.436,
+        "pass": true
+      },
+      {
+        "text": "open source documentation",
+        "axis": "technicality",
+        "expect": "gt 0.6",
+        "value": 0.53,
+        "pass": false
+      },
+      {
+        "text": "open source documentation",
+        "axis": "expressiveness",
+        "expect": "lt 0.4",
+        "value": 0.414,
+        "pass": false
+      },
+      {
+        "text": "punk zine",
+        "axis": "formality",
+        "expect": "lt 0.2",
+        "value": 0.0,
+        "pass": true
+      },
+      {
+        "text": "punk zine",
+        "axis": "contrast",
+        "expect": "gt 0.65",
+        "value": 0.662,
+        "pass": true
+      },
+      {
+        "text": "calm meditation app",
+        "axis": "energy",
+        "expect": "lt 0.3",
+        "value": 0.0,
+        "pass": true
+      },
+      {
+        "text": "calm meditation app",
+        "axis": "chroma",
+        "expect": "lt 0.45",
+        "value": 0.279,
+        "pass": true
+      }
+    ],
+    "orderings": [
+      {
+        "axis": "energy",
+        "phrases": [
+          "slightly playful",
+          "playful",
+          "extremely playful"
+        ],
+        "values": [
+          0.725,
+          0.95,
+          1.0
+        ],
+        "pass": true
+      },
+      {
+        "axis": "formality",
+        "phrases": [
+          "somewhat professional",
+          "professional",
+          "ultra professional"
+        ],
+        "values": [
+          0.8,
+          1.0,
+          1.0
+        ],
+        "pass": false
+      },
+      {
+        "axis": "chroma",
+        "phrases": [
+          "a touch of neon",
+          "neon",
+          "super neon"
+        ],
+        "values": [
+          0.706,
+          0.959,
+          1.0
+        ],
+        "pass": true
+      },
+      {
+        "axis": "lightness",
+        "phrases": [
+          "very dark",
+          "dark",
+          "not dark"
+        ],
+        "values": [
+          0.0,
+          0.09,
+          0.787
+        ],
+        "pass": true
+      },
+      {
+        "axis": "density",
+        "phrases": [
+          "very spacious",
+          "spacious",
+          "not spacious"
+        ],
+        "values": [
+          0.459,
+          0.473,
+          0.519
+        ],
+        "pass": true
+      }
+    ]
+  },
+  "sizes_bytes": {
+    "vocab.txt": 219689,
+    "embeddings.i8": 3779584,
+    "embeddings.scale.f32": 118112,
+    "terms.json": 14499,
+    "manifest.json": 3063,
+    "fonts.json": 381952,
+    "heads.bin": 178080,
+    "fixtures.json": 4064
+  },
+  "label_provenance": {
+    "pat": "measured from palettes (CyberAgentAILab/text2palette, MIT)",
+    "lexicon": "project-authored hypotheses (not human ratings)",
+    "fonts": "Google Fonts expressive tags (human-rated by Google Fonts)"
+  }
+}
