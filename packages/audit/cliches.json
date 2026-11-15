@@ -1,0 +1,562 @@
+{
+ "policy": "Category clichés: the palette an average model reaches for when it only knows the product category. Colour classes are OKLCH ranges (L 0-1, C chroma, h degrees). A page matches a cliché when two or more classes appear among its most-used colours. Project-authored from observed model defaults; a cliché can be a deliberate, recorded choice. The 'house' entry applies to every page: off-white paper, near-black ink and one rust or ochre accent is what models choose for 'premium but warm' whatever the product; it needs all three classes.",
+ "categories": [
+  {
+   "id": "house",
+   "label": "model house palette (any category)",
+   "always": true,
+   "min_classes": 3,
+   "keywords": [],
+   "classes": {
+    "paper": {
+     "L": [
+      0.92,
+      0.985
+     ],
+     "C": [
+      0.0,
+      0.035
+     ],
+     "h": [
+      0,
+      360
+     ]
+    },
+    "ink": {
+     "L": [
+      0.08,
+      0.3
+     ],
+     "C": [
+      0.0,
+      0.045
+     ],
+     "h": [
+      0,
+      360
+     ]
+    },
+    "rust or ochre accent": {
+     "L": [
+      0.42,
+      0.82
+     ],
+     "C": [
+      0.09,
+      0.21
+     ],
+     "h": [
+      25,
+      95
+     ]
+    }
+   },
+   "look_elsewhere": "a coloured ground (the page itself in a mid-tone or saturated hue), true white with full-colour blocks, a two-ink print scheme, a dark ground lit by the product's colour, or a hue family no other site in the category uses"
+  },
+  {
+   "id": "coffee",
+   "label": "coffee / bakery / café",
+   "keywords": [
+    "coffee",
+    "espresso",
+    "roast",
+    "roastery",
+    "café",
+    "cafe",
+    "bakery",
+    "barista",
+    "beans"
+   ],
+   "classes": {
+    "cream": {
+     "L": [
+      0.88,
+      0.99
+     ],
+     "C": [
+      0.008,
+      0.06
+     ],
+     "h": [
+      50,
+      105
+     ]
+    },
+    "espresso brown": {
+     "L": [
+      0.1,
+      0.38
+     ],
+     "C": [
+      0.01,
+      0.09
+     ],
+     "h": [
+      20,
+      80
+     ]
+    },
+    "terracotta": {
+     "L": [
+      0.42,
+      0.66
+     ],
+     "C": [
+      0.08,
+      0.22
+     ],
+     "h": [
+      20,
+      55
+     ]
+    }
+   },
+   "look_elsewhere": "the city, the delivery vehicle, the roastery building, the cup or ceramic, packaging print"
+  },
+  {
+   "id": "wellness",
+   "label": "wellness / spa / skincare",
+   "keywords": [
+    "wellness",
+    "spa",
+    "skincare",
+    "skin care",
+    "yoga",
+    "meditation",
+    "mindful",
+    "self-care"
+   ],
+   "classes": {
+    "sage": {
+     "L": [
+      0.55,
+      0.86
+     ],
+     "C": [
+      0.02,
+      0.09
+     ],
+     "h": [
+      115,
+      165
+     ]
+    },
+    "sand": {
+     "L": [
+      0.84,
+      0.97
+     ],
+     "C": [
+      0.01,
+      0.06
+     ],
+     "h": [
+      65,
+      100
+     ]
+    },
+    "blush": {
+     "L": [
+      0.78,
+      0.94
+     ],
+     "C": [
+      0.02,
+      0.08
+     ],
+     "h": [
+      5,
+      45
+     ]
+    }
+   },
+   "look_elsewhere": "the actual ingredient, mineral or water source, the treatment room's real materials"
+  },
+  {
+   "id": "eco",
+   "label": "eco / sustainability",
+   "keywords": [
+    "sustainable",
+    "sustainability",
+    "eco",
+    "recycled",
+    "circular",
+    "carbon",
+    "climate",
+    "zero waste"
+   ],
+   "classes": {
+    "leaf green": {
+     "L": [
+      0.38,
+      0.78
+     ],
+     "C": [
+      0.07,
+      0.22
+     ],
+     "h": [
+      120,
+      160
+     ]
+    },
+    "kraft": {
+     "L": [
+      0.58,
+      0.82
+     ],
+     "C": [
+      0.03,
+      0.11
+     ],
+     "h": [
+      55,
+      90
+     ]
+    }
+   },
+   "look_elsewhere": "the material's real recycled colour, soil and test charts, the place the product returns to"
+  },
+  {
+   "id": "finance",
+   "label": "finance / banking / fintech",
+   "keywords": [
+    "fintech",
+    "bank",
+    "banking",
+    "finance",
+    "invest",
+    "investment",
+    "wealth",
+    "trading",
+    "payments",
+    "accounting"
+   ],
+   "classes": {
+    "navy": {
+     "L": [
+      0.16,
+      0.4
+     ],
+     "C": [
+      0.04,
+      0.15
+     ],
+     "h": [
+      240,
+      280
+     ]
+    },
+    "gold": {
+     "L": [
+      0.62,
+      0.86
+     ],
+     "C": [
+      0.07,
+      0.17
+     ],
+     "h": [
+      70,
+      102
+     ]
+    },
+    "money green": {
+     "L": [
+      0.32,
+      0.62
+     ],
+     "C": [
+      0.06,
+      0.17
+     ],
+     "h": [
+      145,
+      180
+     ]
+    }
+   },
+   "look_elsewhere": "ledger paper and stamp ink, a city's transit colours, the customer's industry"
+  },
+  {
+   "id": "ai",
+   "label": "AI / developer tools / SaaS",
+   "keywords": [
+    " ai ",
+    "ai-powered",
+    "artificial intelligence",
+    "llm",
+    "agent",
+    "agents",
+    "machine learning",
+    "developer",
+    "api",
+    "saas",
+    "copilot"
+   ],
+   "classes": {
+    "violet": {
+     "L": [
+      0.38,
+      0.72
+     ],
+     "C": [
+      0.11,
+      0.32
+     ],
+     "h": [
+      272,
+      315
+     ]
+    },
+    "electric blue": {
+     "L": [
+      0.42,
+      0.72
+     ],
+     "C": [
+      0.11,
+      0.27
+     ],
+     "h": [
+      238,
+      272
+     ]
+    },
+    "slate": {
+     "L": [
+      0.12,
+      0.32
+     ],
+     "C": [
+      0.008,
+      0.05
+     ],
+     "h": [
+      235,
+      285
+     ]
+    },
+    "cyan glow": {
+     "L": [
+      0.7,
+      0.92
+     ],
+     "C": [
+      0.09,
+      0.19
+     ],
+     "h": [
+      185,
+      220
+     ]
+    }
+   },
+   "look_elsewhere": "terminal phosphor, schematic print, the data's own categorical palette, the customers' world"
+  },
+  {
+   "id": "luxury",
+   "label": "luxury / premium goods",
+   "keywords": [
+    "luxury",
+    "luxurious",
+    "couture",
+    "jewellery",
+    "jewelry",
+    "watchmaker",
+    "bespoke tailoring"
+   ],
+   "classes": {
+    "black": {
+     "L": [
+      0.0,
+      0.2
+     ],
+     "C": [
+      0.0,
+      0.03
+     ],
+     "h": [
+      0,
+      360
+     ]
+    },
+    "gold": {
+     "L": [
+      0.62,
+      0.86
+     ],
+     "C": [
+      0.07,
+      0.17
+     ],
+     "h": [
+      70,
+      102
+     ]
+    }
+   },
+   "look_elsewhere": "the craft material: leather, stone, patina, the atelier's light"
+  },
+  {
+   "id": "kids",
+   "label": "kids / toys / early education",
+   "keywords": [
+    "kids",
+    "children",
+    "toddler",
+    "toy",
+    "toys",
+    "preschool",
+    "nursery"
+   ],
+   "classes": {
+    "primary red": {
+     "L": [
+      0.5,
+      0.7
+     ],
+     "C": [
+      0.17,
+      0.3
+     ],
+     "h": [
+      18,
+      38
+     ]
+    },
+    "primary yellow": {
+     "L": [
+      0.8,
+      0.96
+     ],
+     "C": [
+      0.11,
+      0.21
+     ],
+     "h": [
+      88,
+      112
+     ]
+    },
+    "primary blue": {
+     "L": [
+      0.42,
+      0.66
+     ],
+     "C": [
+      0.14,
+      0.3
+     ],
+     "h": [
+      248,
+      272
+     ]
+    }
+   },
+   "look_elsewhere": "the subject's own world: a book's printing, a classroom's materials, a specific toy's finish"
+  },
+  {
+   "id": "medical",
+   "label": "health / medical",
+   "keywords": [
+    "clinic",
+    "medical",
+    "hospital",
+    "patient",
+    "healthcare",
+    "doctor",
+    "pharmacy",
+    "dental"
+   ],
+   "classes": {
+    "clinical blue": {
+     "L": [
+      0.48,
+      0.72
+     ],
+     "C": [
+      0.07,
+      0.18
+     ],
+     "h": [
+      225,
+      258
+     ]
+    },
+    "clinical teal": {
+     "L": [
+      0.5,
+      0.75
+     ],
+     "C": [
+      0.06,
+      0.14
+     ],
+     "h": [
+      175,
+      205
+     ]
+    },
+    "white": {
+     "L": [
+      0.97,
+      1.0
+     ],
+     "C": [
+      0.0,
+      0.012
+     ],
+     "h": [
+      0,
+      360
+     ]
+    }
+   },
+   "look_elsewhere": "the patient's home or neighbourhood, warm and calm, contrast-first"
+  },
+  {
+   "id": "food_delivery",
+   "label": "food delivery / restaurants",
+   "keywords": [
+    "food delivery",
+    "takeaway",
+    "restaurant",
+    "pizza",
+    "burger",
+    "delivery app"
+   ],
+   "classes": {
+    "ketchup red": {
+     "L": [
+      0.5,
+      0.68
+     ],
+     "C": [
+      0.17,
+      0.28
+     ],
+     "h": [
+      18,
+      38
+     ]
+    },
+    "mustard yellow": {
+     "L": [
+      0.78,
+      0.92
+     ],
+     "C": [
+      0.12,
+      0.2
+     ],
+     "h": [
+      80,
+      105
+     ]
+    }
+   },
+   "look_elsewhere": "the cuisine's real ingredients and the city's streets"
+  }
+ ]
+}
