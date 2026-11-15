@@ -1,17 +1,19 @@
 <p align="center">
-  <img src="assets/unparalleled-mark.svg" width="88" height="88" alt="Unparalleled mark">
+  <img src="assets/unparalleled-mark.svg" width="132" height="90" alt="Unparalleled: a hand-drawn eye with a red iris">
 </p>
 
 <h1 align="center">Unparalleled</h1>
 
 <p align="center">Design skills with a point of view.<br>Build with your agent. Review the work together.</p>
 
+<p align="center"><b>impeccable makes the page excellent. Unparalleled makes sure it is not the page your category already has.</b><br><a href="https://unparalleled.pages.dev/docs/with-impeccable/">How the two differ, with measurements</a></p>
+
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.2.0-242724?style=flat-square" alt="Version 1.2.0"></a>
-  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-%E2%89%A520-49664b?style=flat-square" alt="Node.js 20 or newer"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-a35032?style=flat-square" alt="MIT license"></a>
-  <a href="guides/unparalleled.md"><img src="https://img.shields.io/badge/design_skills-2-72563e?style=flat-square" alt="Two independently installable design skills"></a>
-  <a href="guides/studio.md"><img src="https://img.shields.io/badge/Studio-local_browser_tools-49664b?style=flat-square" alt="Studio local browser tools"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.4.0-111111?style=flat-square" alt="Version 1.4.0"></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-%E2%89%A520-111111?style=flat-square" alt="Node.js 20 or newer"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e3000f?style=flat-square" alt="MIT license"></a>
+  <a href="guides/unparalleled.md"><img src="https://img.shields.io/badge/design_skills-3-e3000f?style=flat-square" alt="Three design skills"></a>
+  <a href="guides/studio.md"><img src="https://img.shields.io/badge/Studio-local_browser_tools-111111?style=flat-square" alt="Studio local browser tools"></a>
 </p>
 
 <p align="center">
