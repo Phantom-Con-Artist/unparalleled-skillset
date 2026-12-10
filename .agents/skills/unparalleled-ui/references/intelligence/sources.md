@@ -2,6 +2,24 @@
 
 Primary standards, original research and official documentation, grouped by discipline. Every link here returned HTTP 200 on 2026-11-03 except where noted. Fetch the page when a decision depends on it, and record the access date and what it settled in `design.md`. If a fetch fails, say so; do not quote it from memory as if read. Design systems are evidence of method, not identities to copy.
 
+## Reasoning, risk and review (researched 2026-12-10)
+
+- [Anthropic, "Improving frontend design through Skills"](https://claude.com/blog/improving-frontend-design-through-skills): distributional convergence; the model falls back on other common choices even when told to avoid patterns
+- [Zhang et al., "Verbalized Sampling" (ICML 2026)](https://arxiv.org/abs/2510.01171): typicality bias in preference data; asking for options with probabilities and sampling the tail raises diversity without losing quality
+- [Doshi and Hauser, Science Advances 2024](https://pubmed.ncbi.nlm.nih.gov/38996021/): AI help raises individual creativity but makes the outputs more alike
+- [Jaroslawicz et al., "How Many Instructions Can LLMs Follow at Once?" (IFScale)](https://arxiv.org/abs/2507.11538): compliance falls as instructions multiply, with a bias toward earlier ones
+- [Anthropic prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices): say what to do instead of what not to do
+- [Huang et al., "Large Language Models Cannot Self-Correct Reasoning Yet" (ICLR 2024)](https://arxiv.org/abs/2310.01798): improvement needs outside feedback
+- [Panickssery, Bowman and Feng, "LLM Evaluators Recognize and Favor Their Own Generations" (NeurIPS 2024)](https://arxiv.org/abs/2404.13076)
+- [Duan et al., "UICrit" (UIST 2024)](https://arxiv.org/abs/2407.08850): critiques improve with examples and region-level visual prompting
+- [Nielsen, severity ratings for usability problems](https://www.nngroup.com/papers/heuristic/severityrating.html)
+- [Liu et al., "Mind Your Step (by Step)" (ICML 2025)](https://arxiv.org/abs/2410.21333): chain of thought can reduce performance where deliberation hurts people
+- [Mitchell, Russo and Pennington, "Back to the future" (1989)](https://doi.org/10.1002/bdm.3960020103): prospective hindsight, the basis of the premortem (the DOI resolves, but the publisher answers automated requests with 403; open it in a browser)
+- [NN/g, AI prototyping](https://www.nngroup.com/articles/ai-prototyping/): without detailed direction the tools converge on one generic look
+- [Wikipedia, Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and [GOV.UK style guide A to Z](https://www.gov.uk/guidance/style-guide/a-to-z)
+- [Chrome DevTools Animations panel](https://developer.chrome.com/docs/devtools/css/animations), [Playwright clock](https://playwright.dev/docs/clock), [GSAP Timeline getChildren()](https://gsap.com/docs/v3/GSAP/Timeline/getChildren())
+- [Awwwards annual awards 2024](https://www.awwwards.com/annual-awards-2024), [Muzli, landing page design trends 2026](https://store.muz.li/articles/landing-page-design-trends-2026)
+
 ## Color
 
 - [WCAG 2.2 Understanding 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [1.4.6 Contrast (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html), [1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)

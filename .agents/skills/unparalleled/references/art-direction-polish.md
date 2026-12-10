@@ -11,8 +11,9 @@ layout, copy, palette or assets are copied. Everything here is consulted **after
 | --- | --- | --- | --- |
 | Largest type on the page | 83–381 px (5–9× body) | 56–67 px (≈3× body) | `display-timid` |
 | Outlined boxes per 1000 px of page | 0.06–0.9 | 2.9–6.2 | `boxed-ui` |
-| Visuals larger than 12% of a viewport | 11–33 | 0–3 | `asset-poor` |
-| Visuals covering the first view (union) | 37–100% | 10–27% | `hero-visual-weak` |
+| Visuals larger than 12% of a viewport (photographs, video, canvas, information graphics; never drawings) | 11–33 | 0–3 | `asset-poor` |
+| Visuals covering the first view (union), unless type carries it at full scale | 37–100% | 10–27% | `hero-visual-weak` |
+| Large SVG drawings with no data or labels | 0 | common when no assets were supplied | `drawn-illustration` |
 | Elements that move while scrolling, per 1000 px | 7.8–19 | 1.5–7.0 | `motion-sparse` |
 | SVG diagram labels under 11 px on a phone | 0–2 | 5–67 | `diagram-labels-tiny` |
 | Section padding (median) | 96–158 px | 128–152 px | — |
@@ -108,8 +109,9 @@ white (sonivo), generated contours drawn from data (isobath), photography (under
   WebP keeps transparency for cut-outs (a 2.25 MB transparent PNG became 182 KB). The `>` flag never enlarges, so
   widths above the original come out at the original size; drop those duplicates from `srcset`. Use `fetchpriority="high"` and no `loading="lazy"` on the first-view
   image. If ImageMagick is missing, `cwebp` or `npx sharp-cli` do the same.
-- **No assets:** build one system from the product's facts (generated SVG or canvas from its data, drawn objects
-  in one consistent style, or a Remotion loop).
+- **No assets:** follow the route order in [asset direction](../../unparalleled-website/references/asset-direction.md#when-no-assets-are-supplied):
+  ask, real material (the live interface, real data as charts, real maps, the product's words as type),
+  licensed or generated imagery, then a type- and colour-led page. Never drawn objects, figures or scenes.
 - **Placeholder slots** still get a composed colour field, a subject, a crop ratio and a real caption.
 
 ### Remotion loops (motion graphics as video)

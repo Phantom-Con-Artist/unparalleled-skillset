@@ -13,6 +13,23 @@ Ban empty uses of “revolutionary,” “game-changing,” “cutting-edge,” 
 
 Do not write “Not just X, but Y,” “This isn't X. It's Y,” “Where X meets Y,” or “Built for dreamers.” Do not mechanically make every sentence the same length. Avoid overfamiliar “Hey there,” forced jokes, fake founder voices, and vague “we care” assurances.
 
+## Patterns that read as machine-written
+
+Wikipedia's editors keep a field guide to the patterns that mark chatbot text ("Signs of AI writing", WikiProject AI Cleanup). On a website they read as filler. One pattern alone proves nothing, because people write them too; density does. Rewrite each with the plain statement and the fact behind it.
+
+| Pattern | Looks like | Write instead |
+| --- | --- | --- |
+| Inflated significance | "stands as a testament to", "plays a pivotal role", "a vital moment", "underscores its importance", "setting the stage for", "leaves an indelible mark", "deeply rooted" | The fact: what it does, for whom, since when |
+| Avoided plain verbs | "serves as", "stands as", "boasts", "features" in place of "is" and "has" | "is", "has" |
+| Negative parallelism | "Not just X, but Y", "It's not X, it's Y", "Y rather than X" as a slogan | Say Y, with its evidence |
+| Reflex triplets | Three adjectives or three clauses in every sentence ("fast, simple and secure") | The one that is true and matters, with its number |
+| Tacked-on -ing clauses | "…, highlighting its commitment to quality", "…, ensuring a seamless experience" | Cut it, or state the mechanism |
+| Vague authority | "experts agree", "studies show", "industry-leading" with no source | Name the source, or drop the claim |
+| Chatbot address | "Ready to get started?", "Let's dive in", "Whether you're a beginner or a pro", "Look no further" | Name the action and what happens next |
+| Formatting tells | Title Case For Every Heading, bold scattered through paragraphs, emoji at the start of headings or list items | Sentence case; bold only for the one thing to find |
+
+GOV.UK keeps a list of words that hide meaning ("words to avoid" in its style guide), among them abstract uses of *deliver*, *drive*, *empower*, *facilitate*, *leverage*, *robust*, *streamline* and *utilise*, and since 2024 *hub* and *portal*. Use the concrete verb: "we deliver training" becomes "we run three courses a month".
+
 ## Drafting practice
 
 Give the first screen a concrete explanation of the product and a meaningful next step. Let vocabulary inform the imagery, but name actions plainly: a poetic material metaphor should not make a button mysterious. Prefer active verbs, ordinary words, contractions when natural, and varied sentence lengths. Use connected paragraphs instead of inventories of promises.

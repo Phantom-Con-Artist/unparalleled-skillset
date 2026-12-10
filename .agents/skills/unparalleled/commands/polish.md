@@ -1,6 +1,6 @@
 # /unparalleled polish <path>
 
-Raise the craft of an existing page without changing its identity. Colors, type families, layout structure and voice stay. Rhythm, scale consistency, contrast, motion safety, accessibility and copy clarity improve. Polish skips direction review, because the identity is inherited. A change that would alter identity stops and asks.
+Raise the craft of an existing page without changing its identity. Colors, type families, layout structure and voice stay. Rhythm, scale consistency, contrast, motion safety, accessibility and copy clarity improve. Polish skips direction review, because the identity is inherited. A change that would alter identity stops and asks ([think before you design](../references/think-before-you-design.md): in polish, identity decisions are keep).
 
 Polish is measured work. Editing before step 1 has produced captures you have opened is not polish; it is guessing.
 

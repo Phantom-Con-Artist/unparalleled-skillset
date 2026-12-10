@@ -59,6 +59,15 @@ Questions and answers: <exact exchange, or "none needed">
 Fidelity check: <each explicit choice → where it appears above>
 ```
 
+## How the executable prompt is written
+
+- **Say what to do.** Every "avoid" in the handoff sits beside its positive replacement. Models follow a described target better than a list of bans, and bans move the default instead of removing it.
+- **Few hard constraints, most important first.** Compliance falls as instructions multiply and favours the earliest ones (IFScale, 2025). Put the user's explicit choices and the floors first, in at most twelve lines; everything else is guidance.
+- **No examples to match.** Describe a technique in words; never hand over a screenshot or URL as the target, because examples get copied.
+- **Ask for a spread.** Creative choices (opening, palette structure, type voice) are requested as five options with probabilities, sampled from the unlikely end ([creative direction](creative-direction.md), step 5), never as "pick the best one".
+- **Name the asset situation.** List the supplied assets, or say "none supplied" and give the route order from asset direction. A drawing is never a stand-in for a photograph.
+- **Say who can answer.** State whether a human can reply. If nobody can, the build follows the autonomous rule in [think before you design](think-before-you-design.md): choose what is easiest to undo and record the assumption.
+
 ## Failure modes this contract prevents
 
 | Failure | Cure in the handoff |
@@ -69,6 +78,8 @@ Fidelity check: <each explicit choice → where it appears above>
 | The architect starts designing | The assignment forbids it. The handoff has no colors or layouts beyond quotes. |
 | Silence read as approval | Open questions carry a default and a "pending" label. Review gates stay. |
 | Buzzword copy | The copy brief names the words to avoid and the reading level. |
+| A long list of bans makes a timid page | Constraints are few, positive and ordered; creative choices are asked for as a spread. |
+| No assets, so the build draws clip-art | The handoff names the asset route order and rules out drawn stand-ins. |
 
 ## Fallback
 

@@ -6,6 +6,25 @@ Changes to Unparalleled's public package and design workflow are recorded here. 
 
 From the suggestions in issue #1.
 
+### Design reasoning, from research
+
+- **Think before you design** (core invariant U10, discipline invariant I13): decisions are sized as small, visible or identity. Identity decisions get options including the default, For, Against as a pre-mortem, a weighing, then a decision or a question. Questions are asked only on triggers the agent can point to (conflicting top needs, a missing fact that changes the decision, words that point two ways, a hard-to-undo choice resting on an assumption); with nobody to ask, the agent chooses what is easiest to undo and records the assumption.
+- **Directions sampled from the tail:** five directions with probabilities, keeping those below 0.10 that serve the top needs (Verbalized Sampling, 2025), and the risky decision built first so the first capture judges it.
+- **Ranked, evidence-only review:** findings get a severity from 4 (a floor broken) to 1 (polish), fixed from the top by cause; judgement calls are compared blind; loops stop when nothing above polish remains.
+- **References:** where to look by need, measuring references instead of eyeballing them, technique cards, and closing the references before designing (design fixation).
+- **Prompt architect:** positive, few and ordered constraints; creative choices requested as a spread; the asset situation and who can answer stated.
+
+### Missing assets
+
+- A route order for briefs with no assets: ask, real material, licensed or generated imagery, a type- and colour-led page, honest placeholders. Hand-drawn SVG illustration is not a route unless the user asks for it.
+- `capture.mjs` no longer counts drawn SVGs as visuals (only photographs, video, canvas and information graphics count), reports them as `drawn-illustration`, and does not flag a first view carried by very large type.
+
+### Motion, words and colour
+
+- New `inspect-motion.mjs` in both discipline skills: motion stack, CSS and Web Animations with timings and easings, transitions and `element.animate()` calls as they start, GSAP tweens and ScrollTriggers when exposed, scroll classification (scrubbed, triggered, pinned), a reduced-motion comparison, and a deterministic frame strip with a contact sheet.
+- Writing patterns from Wikipedia's "Signs of AI writing" and GOV.UK's words to avoid, with a plain replacement for each; the audit counts twelve more chatbot phrases.
+- The palette library of Sanzo Wada's combinations (see the colour guide).
+
 ### Existing design systems
 
 - New `detect-design-system.mjs` in the core skill. It finds component libraries, token sources (DTCG, Style Dictionary, Tokens Studio), Tailwind themes, theme objects, custom-property systems, design-system docs, Storybook, and stylesheets that are generated, vendored or owned in CODEOWNERS. Its verdict is established, partial or none. It is read-only and makes no network calls.

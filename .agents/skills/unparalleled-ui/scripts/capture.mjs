@@ -62,7 +62,7 @@ export function locatePlaywright() {
   return null;
 }
 
-function install() {
+export function install() {
   fs.mkdirSync(cacheDir, { recursive: true });
   if (!fs.existsSync(path.join(cacheDir, 'package.json'))) fs.writeFileSync(path.join(cacheDir, 'package.json'), '{"private":true}\n');
   const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
@@ -76,6 +76,9 @@ function install() {
 
 // Runs inside the page. Heuristics only: each finding is a prompt to justify or remove, not a verdict.
 export function auditPage({ kind: pageKind = 'website' } = {}) {
+  // An information graphic: at least two text labels, an embedded raster image, or a declared chart, map or diagram.
+  const infoGraphic = svg => svg.querySelectorAll('text').length >= 2 || svg.querySelector('image') !== null
+    || /\b(chart|graph|map|diagram|plot|timeline|schematic|logo)\b/i.test(`${svg.getAttribute('aria-label') ?? ''} ${svg.getAttribute('class') ?? ''} ${svg.querySelector('title')?.textContent ?? ''}`);
   const visible = el => {
     const r = el.getBoundingClientRect();
     const s = getComputedStyle(el);
@@ -274,6 +277,14 @@ export function auditPage({ kind: pageKind = 'website' } = {}) {
   if (noise.smallTargets) add('small-targets', `${noise.smallTargets} standalone control(s) under 24x24 CSS px (WCAG 2.2 SC 2.5.8 needs size or spacing).`, smallTargets.map(label));
   if (noise.longMeasure) add('long-measure', `${noise.longMeasure} paragraph(s) wider than about 90 characters per line.`, longMeasure.map(label));
 
+  // Drawn stand-ins for missing assets: freehand SVG scenes, figures, objects and big decorative shapes.
+  const drawn = [...document.querySelectorAll('svg')].filter(svg => visible(svg) && !svg.closest('header,nav,footer,button,a,label') && !svg.parentElement?.closest('svg')).map(svg => {
+    const r = svg.getBoundingClientRect();
+    const shapes = svg.querySelectorAll('path,circle,ellipse,polygon,polyline,rect,line').length;
+    return { svg, area: (r.width * r.height) / (vw * vh), shapes };
+  }).filter(d => !infoGraphic(d.svg) && ((d.shapes >= 8 && d.area >= 0.015) || (d.area >= 0.15 && d.shapes >= 1)));
+  if (drawn.length) add('drawn-illustration', `${drawn.length} large SVG drawing(s) with no data or labels (${drawn.slice(0, 4).map(d => `${d.shapes} shapes over ${Math.round(d.area * 100)}% of the view`).join('; ')}). Drawn people, objects, scenes, devices, mascots and decorative blobs read as clip-art. Replace each with supplied, real, licensed or generated imagery, typography, or an honest captioned placeholder. Keep it only if it is a logo, an information graphic built from real data or geometry, or the user asked for illustration (asset-direction.md).`, drawn.slice(0, 8).map(d => label(d.svg)));
+
   // Craft benchmarks measured on five award-level references (2026-11): largest type 83-381px, bordered boxes
   // 0.06-0.9 per 1000px of page, 11-33 large visuals, first-view media 12-100%. Generic builds measured
   // 64px, 4.5-6.2 boxes, 0-2 visuals and <=14%. Candidates only; the screenshots decide.
@@ -284,9 +295,11 @@ export function auditPage({ kind: pageKind = 'website' } = {}) {
     const boxes = all.filter(el => { const s = getComputedStyle(el), r = el.getBoundingClientRect(); return parseFloat(s.borderTopWidth) > 0 && parseFloat(s.borderLeftWidth) > 0 && r.width > 80 && r.height > 40 && visible(el); });
     const perK = boxes.length / pageH * 1000;
     if (perK > 2) add('boxed-ui', `${boxes.length} outlined boxes (${perK.toFixed(1)} per 1000px; references 0.1-0.9). Bordered cards and panels read as a form or admin screen: group with space, rules, type and colour fields instead.`, boxes.slice(0, 12).map(label));
-    const visual = el => el.matches('img,video,canvas,picture') || (el.matches('svg') && !el.closest('button,a,label'));
+    // An SVG counts as a visual only when it carries information or a real image: labelled text (a chart, map or
+    // diagram), an embedded <image>, or a declared chart/map/diagram. A drawing does not stand in for a photograph.
+    const visual = el => el.matches('img,video,canvas,picture') || (el.matches('svg') && !el.closest('button,a,label') && infoGraphic(el));
     const bigVisuals = all.filter(el => visual(el) && visible(el)).filter(el => { const r = el.getBoundingClientRect(); return r.width * r.height > vw * vh * 0.12; });
-    if (bigVisuals.length < Math.max(3, pageH / 2500)) add('asset-poor', `${bigVisuals.length} large visual(s) on a ${pageH}px page (references: 11-33). If imagery serves a ranked need, build an asset system: the real photographs at scale, generated art from product data, or a rendered loop.`);
+    if (bigVisuals.length < Math.max(3, pageH / 2500)) add('asset-poor', `${bigVisuals.length} large visual(s) on a ${pageH}px page (references: 11-33). If imagery serves a ranked need, use the supplied or real material at scale, licensed or generated photography, or information graphics from real data. With no assets, a type- and colour-led page is valid: record the because. Never fill the gap with drawn SVG illustration (asset-direction.md).`);
     // Union of every visual larger than 1% of the viewport, so a row of objects counts like one large image.
     const vc = 8, vcols = Math.ceil(vw / vc), vrows = Math.ceil(vh / vc), vgrid = new Uint8Array(vcols * vrows);
     for (const el of all.filter(el => visual(el) && visible(el))) {
@@ -305,7 +318,8 @@ export function auditPage({ kind: pageKind = 'website' } = {}) {
       if (h.top < vh && hx < 0.45 && h.right < vw * 0.62 && mx > 0.58 && bigFirst.width < vw * 0.6 && bigFirst.top < h.bottom && bigFirst.bottom > h.top)
         add('split-hero', 'The first view is the default split hero (headline left, picture right). None of the reference sites opens this way; choose the opening from your needs (creative-direction.md library) or record the because.');
     }
-    if (firstMedia < 0.33) add('hero-visual-weak', `Visuals cover ${Math.round(firstMedia * 100)}% of the first view (references 37-100%). Give the opening one dominant image, object, film or generated scene, or a composed group of them.`);
+    const firstType = Math.max(0, ...textEls.filter(visible).filter(el => el.getBoundingClientRect().top < vh).map(el => parseFloat(getComputedStyle(el).fontSize)));
+    if (firstMedia < 0.33 && firstType < vh * 0.12) add('hero-visual-weak', `Visuals cover ${Math.round(firstMedia * 100)}% of the first view (references 37-100%) and the largest type there is ${Math.round(firstType)}px. Give the opening one dominant real, licensed or generated image or film, or let type carry it at full scale (type as image). A drawn SVG illustration is not a substitute (asset-direction.md).`);
     const wire = textEls.filter(el => /\b(placeholder|image block|image \d+|img \d+)\b/i.test(el.textContent) && el.textContent.length < 80 && visible(el));
     if (wire.length) add('wireframe-placeholder', `${wire.length} visible placeholder label(s). Placeholder slots still need art direction: composed colour field, subject, crop and a real caption; never a wireframe tag.`, wire.slice(0, 8).map(label));
   }
