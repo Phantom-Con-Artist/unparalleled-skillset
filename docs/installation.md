@@ -32,10 +32,31 @@ npx github:Phantom-Con-Artist/unparalleled-skillset install all --dry-run
 | `--all-agents` | Configure every supported integration, including undetected ones |
 | `--no-config` | Copy shared skills without native agent integration configuration |
 | `--dest <path>` | Custom canonical skill directory for project installs |
+| `--manual-only` | Skills load only when you name one or type `/unparalleled`; agents never pick them on their own. Kept by reinstalls and `update` |
+| `--auto-invoke` | Undo `--manual-only` |
 | `--dry-run` | Preview writes without applying them |
 | `--json` | Machine-readable output for supported commands |
 
 `--global` cannot be combined with `--dest` or `--local`. Explicit agent selection cannot be combined with `--all-agents` or `--no-config`. Use `--help` for the full command reference.
+
+### Projects with an established design system
+
+The skills check for an existing design system before any direction work (`detect-design-system.mjs` in the core skill). They look for component libraries, token files, themes, custom-property systems, and stylesheets that are generated or owned by another team. When they find an established system, they work **system-bound**:
+- its tokens, type scale, spacing and components stay as they are
+- files it marks as generated, vendored or owned are never edited
+- needed changes are written to `system-proposals.md` for the system's owners instead of being applied
+
+To check a project yourself:
+
+```bash
+node .agents/skills/unparalleled/scripts/detect-design-system.mjs .
+```
+
+For more control, install manual-only. Agents then load the skills only when you name them or type `/unparalleled`, never because a request mentions a form or a dashboard. In Claude Code this sets `disable-model-invocation: true` in each installed `SKILL.md`. The routing notes in `CLAUDE.md`, `AGENTS.md` and the other instruction files say the same for every agent.
+
+```bash
+npx github:Phantom-Con-Artist/unparalleled-skillset install all --manual-only
+```
 
 Detection checks local executable/configuration paths and editor integrations; it does not execute agent binaries or verify login. Select an agent explicitly if its detection is stale or incomplete.
 
@@ -83,7 +104,41 @@ npx github:Phantom-Con-Artist/unparalleled-skillset hook --write
 
 Without `--write`, the command prints the suggested `UserPromptSubmit` configuration. With it, the command merges a keyword-extraction hook into the project's `.claude/settings.json`, preserving existing configuration and refusing malformed input. It is idempotent. `setup --hook` explicitly requests the same addition.
 
-The hook adds context for design prompts. It does not replace the research-first prompt architect, the brand interview or human review. Remove its entry from the settings file to disable it.
+The hook adds context for design prompts. It does not replace the research-first prompt architect, the brand interview or human review.
+
+### What it adds
+
+`hook --write` adds this entry to `.claude/settings.json` (the path names whichever skill is installed):
+
+```json
+{ "hooks": { "UserPromptSubmit": [ { "hooks": [ { "type": "command", "command": "node .agents/skills/unparalleled-ui/scripts/structure-prompt.mjs --hook" } ] } ] } }
+```
+
+Claude Code runs that command on **every prompt you submit in this project**. The script reads the prompt and looks for website words (landing page, website, hero, portfolio…) or application words (dashboard, table, form, settings, app…).
+
+- **No such word:** it prints nothing and exits. The prompt reaches the model unchanged.
+- **A match:** it adds context to the prompt. The model sees the prompt plus a `<task_brief>` (the detected skill, scope, named stack, review waivers, constraints, vague adjectives to ground and open questions) and, when the core skill is installed, an `<intent_read>` (axes moved by the wording and starting type, spacing and motion parameters). To see the exact text for a prompt:
+
+  ```bash
+  echo '{"prompt":"Redesign our settings page"}' | node .agents/skills/unparalleled-ui/scripts/structure-prompt.mjs --hook
+  ```
+
+### What it costs
+
+Measured on Node 24, Linux, 8-core laptop:
+
+| Prompt | Time | Added context |
+| --- | --- | --- |
+| No design words ("Rename the getUser function and fix the failing test") | about 60 ms | none |
+| Design prompt ("Redesign our settings page so the form is easier to scan") | about 230 ms | about 1,700 characters (roughly 450 tokens) |
+
+The extra time is mostly loading the intent model. The script makes no network calls and writes no files.
+
+Matching is by keyword, so ordinary coding prompts can trigger it: "fix the SQL query that joins the orders table" matches *table*. If most of your prompts in a project are not design work, leave the hook off and name the skill when you need it.
+
+### Remove it
+
+Delete the entry whose command contains `structure-prompt` from `hooks.UserPromptSubmit` in `.claude/settings.json` (and the `UserPromptSubmit` list if it is then empty). `doctor` reports whether the hook is installed in the project or user settings.
 
 ## Updates and recovery
 

@@ -35,10 +35,23 @@ Input schema (`audit(input)` in Node, or JSON on stdin to the native binary): `{
 
 ```bash
 npm run audit:test    # cargo test
-npm run audit:build   # cargo test + wasm32 release build, copied into the core skill
+npm run audit:build   # cargo test + wasm32 release build, copied into the core skill with its SHA-256
+npm run audit:verify  # rebuild and compare with the committed .wasm and checksum
 ```
 
 The `.wasm` is committed, so package users never need Rust.
+
+## Verify the binary
+
+The build is reproducible. `rust-toolchain.toml` pins the compiler (1.98.1) and `Cargo.lock` pins every dependency. The build script also remaps absolute paths (this checkout, the cargo registry and the Rust sysroot) to fixed names, so the bytes don't depend on who built them or where. The checksum of the shipped binary is recorded next to it in `.agents/skills/unparalleled/engine/audit/unparalleled_audit.wasm.sha256`.
+
+To confirm the binary matches this source, with rustup installed:
+
+```bash
+npm run audit:verify
+```
+
+It prints the built, committed and recorded SHA-256 values and exits non-zero if they differ. The `verify` GitHub Actions workflow runs the same check on every push and pull request. `npm test` also confirms that the committed binary matches its recorded checksum and contains no build-machine paths.
 
 ## Limits
 

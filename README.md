@@ -39,6 +39,21 @@ npx github:Phantom-Con-Artist/unparalleled-skillset setup
 npx github:Phantom-Con-Artist/unparalleled-skillset doctor
 ```
 
+<details>
+<summary><strong>What you need, and what still works without it</strong></summary>
+
+| Piece | Needed for | Without it |
+| --- | --- | --- |
+| **Node.js 20+ and npm** | The installer, the skill scripts (contrast checks, tokens, intent read, design audit) and Studio | Required. Your project does not need to be a JavaScript project: Node runs the tooling only. |
+| **A browser tool:** Playwright (`capture.mjs --install` fetches it into a user cache) or a Playwright/browser MCP in your agent | The screenshot loop: rendered review at phone, tablet and desktop widths, `check-design-sync.mjs` | The agent does a source-only review, lists what it could not see, and does not describe screenshots it did not take. Static checks and the audit still run. |
+| **Python 3.11+** (`npm run color:setup`) | The Color Intelligence MCP server and CLI: palettes from aesthetic terms, contrast certificates | Colour is derived by hand in OKLCH and every pair is measured with the bundled Node contrast check. The intent model also runs in Node, so `/unparalleled intent` works. |
+| **Rust** | Only for rebuilding the audit WebAssembly from source | Not needed. The prebuilt `.wasm` ships with the skill; `npm run audit:verify` confirms it matches the source. |
+| **Blender, image or video tools** | 3D, generated imagery and Remotion pipelines, only when a brief asks for them | The agent checks what is available and does not block unrelated work. |
+
+`doctor` reports Node.js, the screenshot browser, Blender and Remotion. `npm run color:doctor` reports the Color Intelligence runtime.
+
+</details>
+
 Start a new agent session after installation. Ask for the applicable skill:
 
 > Use unparalleled-website to build our botanical research website. Start with the prompt architect, write product.md and design.md, and show me design.html before you build. Develop progressively with Playwright checks and human review.
@@ -60,6 +75,9 @@ npx github:Phantom-Con-Artist/unparalleled-skillset install all --dry-run
 # Install across projects, or refresh an existing installation
 npx github:Phantom-Con-Artist/unparalleled-skillset install all --global
 npx github:Phantom-Con-Artist/unparalleled-skillset update
+
+# Projects with an established design system: load the skills only when you ask for them
+npx github:Phantom-Con-Artist/unparalleled-skillset install all --manual-only
 ```
 
 The installer copies skills and adds managed routing notes. It preserves unrelated project instructions and backs up overwritten content. It does not change agent credentials, trust or permissions. The optional Claude Code hook changes project settings only when explicitly requested with `hook --write`.

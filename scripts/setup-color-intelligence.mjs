@@ -32,6 +32,7 @@ if (!fs.existsSync(exe('python'))) {
   run(python, ['-m', 'venv', venv]);
 }
 run(exe('python'), ['-m', 'pip', 'install', '--quiet', '--upgrade', 'pip']);
+run(process.execPath, [path.join(root, 'scripts/sync-intent-model.mjs')]); // the model is package data; its committed copy lives in the core skill
 run(exe('python'), ['-m', 'pip', 'install', '--quiet', pkg]);
 run(exe('color-intelligence'), ['doctor'], { stdio: ['ignore', 'ignore', 'inherit'] });
 

@@ -1,0 +1,5 @@
+# Pinned so the committed WebAssembly can be rebuilt byte for byte (see README.md, "Verify the binary").
+[toolchain]
+channel = "1.98.1"
+targets = ["wasm32-unknown-unknown"]
+profile = "minimal"

@@ -23,6 +23,7 @@ Record each fact with its observation type: `live`, `screenshot`, `creator-accou
 | Evidence | Facts table (id, claim, observation, status, source). Proof that may appear on the page. |
 | Content inventory | Existing and needed content; what is real, what is a stand-in. |
 | Brand commitments | Logo, colors, fonts, guidelines, tone the user already has. These are constraints. |
+| Existing design system | In an existing codebase: the verdict of `detect-design-system.mjs` (established, partial or none), its evidence paths, the files not to edit, and the user's words about the system. Established means system-bound work ([existing design system](../../unparalleled/references/existing-design-system.md)). |
 | Competitors and references | What was inspected, the conventions they share, what this product does differently. |
 | Constraints | Stack, dimension (2D/3D/hybrid) if named, devices, performance, legal or accessibility requirements, deadlines. |
 | Gaps | Open questions and the impact if each stays unanswered. |

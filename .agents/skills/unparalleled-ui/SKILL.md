@@ -31,6 +31,7 @@ Epistemic stance. You know the repository, its real records and what you have re
 [I8 HONEST_COMPLETION] Unrun checks are `unverified` and the delivery is PARTIAL. A passing script, a fixture contrast run or a score never proves a working product.
 [I9 PROPORTION] A local fix inherits product.md, design.md, stack and task structure, skips to BUILD, and checks only what it touches.
 [I11 WORDS_AND_MOTION] Copy says what it is, for whom and what to do next in plain language ([copy and positioning](../unparalleled/references/copy-positioning.md)). Every motion answers a question and has a reduced-motion path ([motion engineering](../unparalleled/references/motion-engineering.md)). Named reference sites teach techniques, never identity ([reference techniques](../unparalleled/references/reference-techniques.md)).
+[I12 EXISTING_SYSTEM] In an existing codebase, run `node ../unparalleled/scripts/detect-design-system.mjs <root>` before PRODUCT and record the verdict in product.md. An established design system (component library, token source, in-house system package) makes the work system-bound: its tokens, type scale, spacing, components and do-not-edit files are locked; the ledger and design.md record inherited values with their sources; no brand kit or new palette; gaps go to `system-proposals.md` for the system's owners, never applied unasked. A partial verdict means ask once. The user's words override the script ([existing design system](../unparalleled/references/existing-design-system.md)).
 [I10 PLAIN_REPORTING] Tell the user what you found and will do in their words, following [client-report.template.md](templates/client-report.template.md). No rule or gate ids outside working notes.
 </operational_invariants>
 
@@ -71,6 +72,7 @@ Sparse request: when no verified fact says who does the task or what it decides,
 <references_just_in_time>
 Load only when the current state needs it.
 
+- Existing design system (PRODUCT, and any audit, polish or upgrade): [existing-design-system.md](../unparalleled/references/existing-design-system.md), detector `node ../unparalleled/scripts/detect-design-system.mjs <root>`.
 - Design disciplines (DESIGN, VERIFY): [intelligence index](references/intelligence/README.md) → brand personality, color, typography, spatial, negative space, visual assets, components, UX/IA, responsive, motion, accessibility, conversion; [verified sources](references/intelligence/sources.md).
 - Color Intelligence Layer: install with `npm run color:setup` in the Unparalleled repository, or put `color-intelligence` on PATH; usage in [color.md](references/intelligence/color.md).
 - Direction: [craft-foundation.md](references/craft-foundation.md), [premium-workflows.md](references/premium-workflows.md).

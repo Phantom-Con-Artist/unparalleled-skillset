@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { AGENTS, detectAgents, nativeSkillRoots, environment } from '../lib/agents.js';
-import { install, managedInstructions } from '../lib/installer.js';
+import { install, managedInstructions, manualOnlySkill } from '../lib/installer.js';
+import { update } from '../lib/update.js';
 import { parseArgs, runCLI } from '../lib/cli.js';
 
 function fixture(t) {
@@ -98,6 +99,35 @@ test('incremental installation retains prior skills, preserves instructions, and
   const again = install({ skills: ['unparalleled-website'] }, ctx);assert.equal(again.files.length, 0);assert.equal(again.backupDir, null);
   const backups = fs.readdirSync(path.join(ctx.projectDir, '.agents/unparalleled/backups'));
   assert.ok(backups.length >= 1);
+});
+
+test('manual-only installs mark every SKILL.md, keep the choice across reinstall and update, and undo cleanly', t => {
+  const ctx = fixture(t); executable(ctx, 'claude');
+  const skillFile = (root, name) => fs.readFileSync(path.join(ctx.projectDir, root, name, 'SKILL.md'), 'utf8');
+  const frontmatter = text => text.split('\n---\n')[0];
+  assert.equal(parseArgs(['install', 'all', '--manual-only']).options.manualOnly, true);
+  assert.equal(parseArgs(['install', 'all', '--auto-invoke']).options.manualOnly, false);
+  assert.equal(parseArgs(['install', 'all']).options.manualOnly, undefined);
+
+  const result = install({ skills: ['unparalleled-ui'], manualOnly: true }, ctx);
+  assert.equal(result.manualOnly, true);
+  for (const root of ['.agents/skills', '.claude/skills']) for (const name of ['unparalleled', 'unparalleled-ui']) {
+    assert.match(frontmatter(skillFile(root, name)), /\ndisable-model-invocation: true$/, `${root}/${name}`);
+  }
+  assert.match(fs.readFileSync(path.join(ctx.projectDir, 'CLAUDE.md'), 'utf8'), /Manual only: use these skills only when the user names one/);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(ctx.projectDir, '.agents/unparalleled/install.json'), 'utf8')).manualOnly, true);
+
+  assert.equal(install({ skills: ['unparalleled-ui'] }, ctx).files.length, 0, 'a reinstall without the flag keeps the recorded choice');
+  assert.equal(update({}, ctx).results[0].changed, 0, 'update keeps it too');
+
+  install({ skills: ['unparalleled-ui'], manualOnly: false }, ctx);
+  assert.doesNotMatch(skillFile('.agents/skills', 'unparalleled-ui'), /disable-model-invocation/);
+  assert.doesNotMatch(fs.readFileSync(path.join(ctx.projectDir, 'CLAUDE.md'), 'utf8'), /Manual only/);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(ctx.projectDir, '.agents/unparalleled/install.json'), 'utf8')).manualOnly, undefined);
+
+  const once = manualOnlySkill('---\nname: x\n---\nbody\n');
+  assert.equal(manualOnlySkill(once), once, 'idempotent');
+  assert.equal(manualOnlySkill('no frontmatter'), 'no frontmatter');
 });
 
 test('malformed managed blocks fail before any install writes', t => {

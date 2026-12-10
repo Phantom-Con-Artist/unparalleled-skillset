@@ -6,6 +6,7 @@ Overhaul an existing website or interface. The identity may change, but only aft
 
 ## Steps
 
+0. **Existing system.** Run `node $U/scripts/detect-design-system.mjs <root>`. If it reports an established system, or the user names one, ask before anything else: does this upgrade stay inside the system (the default) or may it change the system? Inside the system, follow the system-bound rules in [existing design system](../references/existing-design-system.md): the direction changes composition, task flow, states and copy, never the system's tokens or components. Changing a system someone else owns needs their approval, recorded with who gave it.
 1. **Baseline (read-only).** Find the stylesheets, pages and scripts. Capture the current state with the discipline skill's `scripts/capture.mjs` (1440, 768 and 390 widths, plus reduced motion). Then run:
    `node $U/scripts/audit.mjs --css '<src>/**/*.css' --html '<src>/**/*.html' --scripts '<src>/**/*.{js,ts,tsx}' --capture <round-dir> --out evidence/baseline-audit.json`
    Open every screenshot. Record what works and must survive (brand marks, content people rely on, URLs, features).

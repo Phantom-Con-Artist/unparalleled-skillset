@@ -42,7 +42,9 @@ sys.path.insert(0, str(ROOT))
 from color_engine.intent import AXES, COLOR_AXES, IntentModel  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-OUT = ROOT / 'color_engine/resources/intent'
+# The one committed copy of the model lives in the core skill (the Node runtime ships it to projects);
+# npm run intent:sync copies it into the Python package before pip install.
+OUT = ROOT.parents[1] / '.agents/skills/unparalleled/engine/intent/model'
 CACHE = ROOT / 'training/cache'
 STUDENT = 'minishlab/potion-base-8M'
 TEACHER = 'BAAI/bge-base-en-v1.5'

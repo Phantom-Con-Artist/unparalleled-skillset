@@ -1,0 +1,38 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-wasm:
+    name: Audit WebAssembly matches its Rust source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the pinned Rust toolchain (packages/audit/rust-toolchain.toml)
+        working-directory: packages/audit
+        run: rustup toolchain install
+      - name: Rust tests
+        run: npm run audit:test
+      - name: Rebuild and compare with the committed .wasm and its SHA-256
+        run: npm run audit:verify
+
+  node:
+    name: Tests, skill structure and contrast fixtures
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run validate-all
+      - run: npm run check-contrast

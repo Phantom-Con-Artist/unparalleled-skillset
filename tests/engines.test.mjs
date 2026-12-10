@@ -24,6 +24,14 @@ test('audit: deterministic report from the WASM build', () => {
   assert.equal(a.verdict, 'FAIL');
 });
 
+test('audit: the committed .wasm matches its recorded SHA-256 and carries no build-machine paths', async () => {
+  const wasm = fs.readFileSync(path.join(core, 'engine/audit/unparalleled_audit.wasm'));
+  const recorded = fs.readFileSync(path.join(core, 'engine/audit/unparalleled_audit.wasm.sha256'), 'utf8').split(/\s+/)[0];
+  const { createHash } = await import('node:crypto');
+  assert.equal(createHash('sha256').update(wasm).digest('hex'), recorded, 'run npm run audit:build and commit both files');
+  assert.ok(!/\/home\/|\/Users\/|[A-Z]:\\Users/.test(wasm.toString('latin1')), 'absolute paths leaked into the .wasm; build with npm run audit:build');
+});
+
 test('audit: buildInput reads globs and the CLI exits by verdict', t => {
   const dir = tmp(t);
   fs.mkdirSync(path.join(dir, 'src'));

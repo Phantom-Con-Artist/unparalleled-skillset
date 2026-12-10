@@ -44,7 +44,7 @@ Parse the first word of the arguments as the command; the rest is the target or 
 <pipeline>
 Each step has an oracle; a failed oracle returns to the step.
 
-1. **INTAKE.** Prompt architect ([contract](references/prompt-architect.md)) runs `scripts/intent.mjs` on the raw words. Oracle: explicit choices quoted; abstract words grounded or flagged.
+1. **INTAKE.** Prompt architect ([contract](references/prompt-architect.md)) runs `scripts/intent.mjs` on the raw words. In an existing codebase, `scripts/detect-design-system.mjs <root>` runs too; an established system makes every later step system-bound ([U9]). Oracle: explicit choices quoted; abstract words grounded or flagged.
 2. **DIRECTION** ([creative direction](references/creative-direction.md)), written in `direction.md` before any code: the job, the needs ranked in your own words, the product facts and the questions a visitor must have answered, research notes when you can browse (techniques, never identity), the default page to beat (including this skill's own habits), three directions that serve the top needs differently, and a decisions table where every choice has a because. Oracle: every decision row names a need or a fact; nothing is chosen from the library without a reason.
 3. **PRODUCT AND REASONING.** product.md facts, then the [design reasoning ledger](references/design-reasoning.md): intent → color → contrast → brightness → type scale → rhythm → negative space → motion → voice. Engine numbers are starting points to beat, never answers; the typical palette is diagnostic only. Oracle: `node scripts/ledger-check.mjs` exits 0.
 4. **BRAND KIT** (guided mode, or when asked). `node scripts/brandkit.mjs` from the ledger; Color Intelligence certifies pairs.
@@ -55,6 +55,7 @@ Each step has an oracle; a failed oracle returns to the step.
 
 <engines>
 - **Intent model** (`scripts/intent.mjs "<brief>" [--json]`): eleven axes with the clauses that drove them, vocabulary terms, cliché warnings, font candidates and starting parameters. Trained to predict the *typical* reading of words, so its values describe the default you must beat.
+- **Design-system detector** (`scripts/detect-design-system.mjs <root> [--json]`): finds component libraries, token sources, themes, custom-property systems and generated or owned style files; verdict established, partial or none.
 - **Audit** (`scripts/audit.mjs`): Rust/WASM floor checks: WCAG 2.2 contrast and APCA, type scale fit, rhythm, tokens, motion safety (CSS and Lenis/GSAP/Barba), static WCAG on HTML, copy clarity, negative space and category-cliché palettes from screenshots and CSS.
 - **Color Intelligence Layer** (Python, MCP or CLI; `npm run color:setup`): certified role pairs for a palette you chose from product facts.
 </engines>
@@ -68,9 +69,11 @@ Each step has an oracle; a failed oracle returns to the step.
 [U5] Accessibility is the floor: WCAG 2.2 AA, reduced motion honored by every animation path, keyboard and screen-reader paths working.
 [U6] Words are design: say what it is, for whom and what to do next in plain language ([copy and positioning](references/copy-positioning.md)).
 [U7] The category is not the palette, and neither is the house default: coffee is not cream, finance is not navy, AI is not purple, and no page defaults to off-white paper + ink + one rust or ochre accent. Choose the palette structure first, then hues, both from product facts ([creative direction, palette structures](references/creative-direction.md)).
+[U9] An existing design system is a constraint, not a default to beat. In an existing codebase run `scripts/detect-design-system.mjs` first; established means system-bound work (locked tokens, type scale, spacing, components and do-not-edit files; inherited values in the ledger; gaps proposed to the system's owners, never applied unasked), partial means ask once, and the user's words override it ([existing design system](references/existing-design-system.md)).
 </invariants>
 
 <references_just_in_time>
+- [existing-design-system.md](references/existing-design-system.md): detecting an existing design system, system-bound rules, proposals to the system's owners.
 - [creative-direction.md](references/creative-direction.md): the reasoning method (job, ranked needs, facts, default, directions, decisions with a because), the floors, the library (openings, sections, palette structures, clichés, house-style watch), the critique loop and neutral review.
 - [design-reasoning.md](references/design-reasoning.md): the ledger and its rules.
 - [prompt-architect.md](references/prompt-architect.md): the intake subagent contract.

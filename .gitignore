@@ -90,3 +90,6 @@ site/design/soveriegn-quantum/textures/*.png
 # Local session handoff notes (not shared)
 /Session.md
 .playwright-mcp/
+
+# Intent model: generated from .agents/skills/unparalleled/engine/intent/model by npm run intent:sync
+/packages/color-intelligence/color_engine/resources/intent/

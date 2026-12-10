@@ -91,7 +91,12 @@ class WordPiece:
 
 
 def default_model_dir():
-    return Path(str(files('color_engine').joinpath('resources/intent')))
+    packaged = Path(str(files('color_engine').joinpath('resources/intent')))
+    if (packaged / 'manifest.json').exists():
+        return packaged
+    # Running from a source checkout before `npm run intent:sync`: read the committed copy in the core skill.
+    checkout = Path(__file__).resolve().parents[3] / '.agents/skills/unparalleled/engine/intent/model'
+    return checkout if (checkout / 'manifest.json').exists() else packaged
 
 
 class IntentModel:
