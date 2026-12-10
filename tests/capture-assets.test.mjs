@@ -24,3 +24,14 @@ test('capture: a drawn SVG scene is flagged and does not count as a visual; a la
   assert.match(poor.detail, /^1 large visual/, 'only the chart counts as a visual');
   assert.match(poor.detail, /Never fill the gap with drawn SVG illustration/);
 });
+
+test('capture: icons drawn at picture size and a framed panel beside the headline are reported', browser, async t => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'unp-icons-'));
+  t.after(() => fs.rmSync(out, { recursive: true, force: true }));
+  const board = path.resolve(import.meta.dirname, 'fixtures/assets/icon-board.html');
+  const { report } = await capture({ url: board, out, round: 1, viewports: ['desktop'], reducedMotion: false, kind: 'website' });
+  const kinds = report.viewports.desktop.findings.map(f => f.kind);
+  assert.ok(kinds.includes('icon-pictures'), kinds.join(', '));
+  assert.match(report.viewports.desktop.findings.find(f => f.kind === 'icon-pictures').detail, /^6 SVG icons/);
+  assert.ok(kinds.includes('split-hero'), 'headline left, framed panel right');
+});

@@ -17,7 +17,8 @@ From the suggestions in issue #1.
 ### Missing assets
 
 - A route order for briefs with no assets: ask, real material, licensed or generated imagery, a type- and colour-led page, honest placeholders. Hand-drawn SVG illustration is not a route unless the user asks for it.
-- `capture.mjs` no longer counts drawn SVGs as visuals (only photographs, video, canvas and information graphics count), reports them as `drawn-illustration`, and does not flag a first view carried by very large type.
+- `capture.mjs` no longer counts drawn SVGs as visuals (only photographs, video, canvas and information graphics count), reports them as `drawn-illustration`, reports sets of icons drawn at picture size as `icon-pictures`, treats a framed panel beside the headline as a split hero, and does not flag a first view carried by very large type.
+- The website skill's autonomous section, which low-effort runs read in full, now carries the tail-sampled directions, the For/Against rule, the no-assets route and severity-ranked review. A Sonnet low-effort run had read only the first 6,000 characters of the skill and missed them.
 
 ### Motion, words and colour
 

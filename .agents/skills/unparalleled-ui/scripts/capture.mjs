@@ -283,6 +283,12 @@ export function auditPage({ kind: pageKind = 'website' } = {}) {
     const shapes = svg.querySelectorAll('path,circle,ellipse,polygon,polyline,rect,line').length;
     return { svg, area: (r.width * r.height) / (vw * vh), shapes };
   }).filter(d => !infoGraphic(d.svg) && ((d.shapes >= 8 && d.area >= 0.015) || (d.area >= 0.15 && d.shapes >= 1)));
+  // Icons shown as pictures: a set of SVG icons at picture size (40-160px), even inside buttons, used as content.
+  const iconPictures = [...document.querySelectorAll('svg')].filter(svg => visible(svg) && !svg.closest('header,nav,footer') && !svg.parentElement?.closest('svg') && !infoGraphic(svg)).filter(svg => {
+    const r = svg.getBoundingClientRect(), side = Math.max(r.width, r.height);
+    return Math.min(r.width, r.height) >= 40 && side <= 160;
+  });
+  if (iconPictures.length >= 4) add('icon-pictures', `${iconPictures.length} SVG icons drawn at picture size (40-160px). Shown as content, a set of icons reads as clip-art and lowers the page. Use words, real or generated images, or type; keep icons small (16-24px) inside controls, unless they come from the brand or the user asked for them (asset-direction.md).`, iconPictures.slice(0, 8).map(label));
   if (drawn.length) add('drawn-illustration', `${drawn.length} large SVG drawing(s) with no data or labels (${drawn.slice(0, 4).map(d => `${d.shapes} shapes over ${Math.round(d.area * 100)}% of the view`).join('; ')}). Drawn people, objects, scenes, devices, mascots and decorative blobs read as clip-art. Replace each with supplied, real, licensed or generated imagery, typography, or an honest captioned placeholder. Keep it only if it is a logo, an information graphic built from real data or geometry, or the user asked for illustration (asset-direction.md).`, drawn.slice(0, 8).map(d => label(d.svg)));
 
   // Craft benchmarks measured on five award-level references (2026-11): largest type 83-381px, bordered boxes
@@ -311,12 +317,15 @@ export function auditPage({ kind: pageKind = 'website' } = {}) {
     const firstMedia = vgrid.reduce((sum, v) => sum + v, 0) / vgrid.length;
     // The default opening: headline in the left half, one picture in the right half, neither spanning the view.
     const h1el = document.querySelector('h1');
-    const bigFirst = all.filter(el => visual(el) && visible(el)).map(el => el.getBoundingClientRect()).filter(r => r.top < vh && r.bottom > 0 && r.width * r.height > vw * vh * 0.06).sort((a, b) => b.width * b.height - a.width * a.height)[0];
+    // A framed panel (border or its own background) beside the headline counts like a picture: text left, box right.
+    const framed = el => { const st = getComputedStyle(el); const bg = st.backgroundColor; return parseFloat(st.borderTopWidth) > 0 || (bg && bg !== 'transparent' && !/rgba\(\d+, \d+, \d+, 0\)/.test(bg) && bg !== getComputedStyle(el.parentElement ?? document.body).backgroundColor); };
+    const panel = el => h1el && el.matches('div,section,aside,form,figure,article') && !el.contains(h1el) && !h1el.contains(el) && framed(el);
+    const bigFirst = all.filter(el => (visual(el) || panel(el)) && visible(el)).map(el => el.getBoundingClientRect()).filter(r => r.top < vh && r.bottom > 0 && r.width * r.height > vw * vh * 0.06 && r.width < vw * 0.9).sort((a, b) => b.width * b.height - a.width * a.height)[0];
     if (h1el && bigFirst) {
       const h = h1el.getBoundingClientRect();
       const hx = (h.left + h.right) / 2 / vw, mx = (bigFirst.left + bigFirst.right) / 2 / vw;
       if (h.top < vh && hx < 0.45 && h.right < vw * 0.62 && mx > 0.58 && bigFirst.width < vw * 0.6 && bigFirst.top < h.bottom && bigFirst.bottom > h.top)
-        add('split-hero', 'The first view is the default split hero (headline left, picture right). None of the reference sites opens this way; choose the opening from your needs (creative-direction.md library) or record the because.');
+        add('split-hero', 'The first view is the default split hero (headline left, picture or framed panel right). None of the reference sites opens this way; choose the opening from your needs (creative-direction.md library) or record the because.');
     }
     const firstType = Math.max(0, ...textEls.filter(visible).filter(el => el.getBoundingClientRect().top < vh).map(el => parseFloat(getComputedStyle(el).fontSize)));
     if (firstMedia < 0.33 && firstType < vh * 0.12) add('hero-visual-weak', `Visuals cover ${Math.round(firstMedia * 100)}% of the first view (references 37-100%) and the largest type there is ${Math.round(firstType)}px. Give the opening one dominant real, licensed or generated image or film, or let type carry it at full scale (type as image). A drawn SVG illustration is not a substitute (asset-direction.md).`);
