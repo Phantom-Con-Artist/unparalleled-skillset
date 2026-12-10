@@ -233,7 +233,7 @@ The repository holds the installer (`bin/`, `lib/`), the skills (`.agents/skills
 
 ## Community
 
-Issues and suggestions make this project better. Thank you to everyone who reads the code closely and takes the time to write.
+Issues and suggestions make this project better. Thank you to everyone who reads the code closely and takes the time to write. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started, the [Code of Conduct](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md) to report a vulnerability privately.
 
 **Special thanks to [John Cox](https://github.com/jcc2010)**. He read the 1.4.0 release closely and suggested, in [issue #1](https://github.com/Phantom-Con-Artist/unparalleled-skillset/issues/1), that the skills:
 - respect an existing design system
