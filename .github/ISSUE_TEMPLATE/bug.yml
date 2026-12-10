@@ -1,0 +1,28 @@
+name: Bug report
+description: Something in the installer, a script, Studio or the audit does not work.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command or script
+      placeholder: npx github:Phantom-Con-Artist/unparalleled-skillset install all
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node.js version, agent (Claude Code, Codex, Cursor…) and the commit or version.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or error
+      render: text

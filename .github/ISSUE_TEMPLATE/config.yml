@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and discussion
+    url: https://github.com/Phantom-Con-Artist/unparalleled-skillset/discussions
+    about: Ask how to use the skills or share what you built.
+  - name: Report a security problem
+    url: https://github.com/Phantom-Con-Artist/unparalleled-skillset/security/advisories/new
+    about: Report privately. Please do not open a public issue.

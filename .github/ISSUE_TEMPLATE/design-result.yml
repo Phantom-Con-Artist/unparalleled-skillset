@@ -1,0 +1,29 @@
+name: Design result
+description: The skill produced a page that looks generic, broke a rule, or could be better.
+labels: [skill-behaviour]
+body:
+  - type: textarea
+    id: brief
+    attributes:
+      label: The brief
+      description: The prompt you gave, and whether assets were supplied.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Agent, model and effort
+      placeholder: Claude Code, Sonnet 5.5, low effort
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What was wrong
+      description: Attach screenshots at desktop and phone width. Point at the region ("phone, first view, headline").
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What a good result would do instead
