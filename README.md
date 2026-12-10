@@ -224,6 +224,6 @@ npm run check-contrast
 
 `validate-all` checks skill structure and local links. `check-contrast` without input checks reference fixtures. Neither certifies a generated interface; inspect the render and measure its actual foreground/background pairs.
 
-The repository contains the installer (`bin/`, `lib/`), standalone skills (`.agents/skills/`), Studio packages (`packages/`), and runnable examples (`examples/`). The website, its demo sites and the Color Engine research live in a separate repository, `unparalleled-site`, so a clone of the skills stays small. Legacy unused layout fragments and retired catalog stubs have been removed; the examples remain illustrative, not universal design presets.
+The repository contains the installer (`bin/`, `lib/`), standalone skills (`.agents/skills/`), Studio packages (`packages/`), and runnable examples (`examples/`). The website, its demo sites and the Color Engine research live in a separate repository, [unparalleled-site](https://github.com/Phantom-Con-Artist/unparalleled-site), so a clone of the skills stays small. Legacy unused layout fragments and retired catalog stubs have been removed; the examples remain illustrative, not universal design presets.
 
 [MIT License](LICENSE) · Created by [Subhradeep Sarkar](https://github.com/Phantom-Con-Artist)

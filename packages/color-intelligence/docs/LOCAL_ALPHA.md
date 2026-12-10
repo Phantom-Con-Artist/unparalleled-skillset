@@ -63,7 +63,7 @@ The 117 canonical terms and 185 aliases are project-authored interpretations. Ea
 
 Palette analysis uses a separate provisional ridge encoder from permutation-invariant five-color features into caption SVD space. Other palette sizes are sorted by lightness and interpolated to five colors. Cosine similarities range from −1 to 1 and are **uncalibrated relative affinities**, not percentages, aesthetic probabilities or quality scores. Correlated terms can all score highly; output is not a probability distribution. The inverse encoder has not been validated against human style judgments.
 
-The earlier held-out study found no reliable neural-model advantage over ridge. Its dataset, uncertainty intervals and coverage limitations remain in the research report (in the `unparalleled-site` repository, `research/color-engine/review_runs/20261103-token-conditioning/REPORT.md`). Exact export equivalence preserves the generator's measured behavior; it does not prove better design outcomes from the expanded vocabulary.
+The earlier held-out study found no reliable neural-model advantage over ridge. Its dataset, uncertainty intervals and coverage limitations remain in [the research report](https://github.com/Phantom-Con-Artist/unparalleled-site/blob/main/research/color-engine/review_runs/20261103-token-conditioning/REPORT.md). Exact export equivalence preserves the generator's measured behavior; it does not prove better design outcomes from the expanded vocabulary.
 
 ## Sources and reproducibility
 
@@ -82,4 +82,4 @@ python test_color_engine.py
 
 For a runtime-only install, run `test_local_alpha.py` and `test_mcp_stdio.py` using unittest discovery. The latter uses a real stdio subprocess with socket connection/binding/name-resolution calls blocked. Export and comparison scripts require the locally retained research bundle and source dataset; these are not runtime dependencies. `scripts/build_vocabulary.py`, `scripts/tune_inverse.py`, `scripts/export_linear.py`, `scripts/build_catalog.py` and `scripts/verify_alpha.py` document the build path. Catalog rebuilding fetches source material; normal service use never does.
 
-All alpha evaluation logs, reports and sample outputs are kept under review_runs/20261103-local-alpha (in the `unparalleled-site` repository, `research/color-engine/review_runs/20261103-local-alpha/`). Earlier evidence is retained in its original directories.
+All alpha evaluation logs, reports and sample outputs are kept under [review_runs/20261103-local-alpha](https://github.com/Phantom-Con-Artist/unparalleled-site/tree/main/research/color-engine/review_runs/20261103-local-alpha/). Earlier evidence is retained in its original directories.

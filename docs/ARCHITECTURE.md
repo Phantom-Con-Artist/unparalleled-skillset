@@ -31,7 +31,7 @@ unparalleled-skillset/
 ├── tests/                           node --test suites (installer, CLI, contracts, engines, studio)
 └── examples/                        demo design records (ui, website, studio)
 
-The website, the demo sites and the Color Engine research are in the separate unparalleled-site repository.
+The website, the demo sites and the Color Engine research are in the separate [unparalleled-site](https://github.com/Phantom-Con-Artist/unparalleled-site) repository.
 ```
 
 ## The pipeline an agent follows
