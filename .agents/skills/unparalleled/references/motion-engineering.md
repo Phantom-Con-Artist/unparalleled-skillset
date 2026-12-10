@@ -4,6 +4,10 @@ Motion answers "what changed?" or "where should I look?". Scroll motion paces a 
 
 Starting values come from `parameters.motion` in the intent read: profile, base duration, easing, reveal distance, stagger, and whether smooth scroll and page transitions apply.
 
+## Studying motion on another site
+
+To learn how a reference moves, measure it: `node scripts/inspect-motion.mjs --url <page> --out <dir>` in the discipline skill reports the libraries, every animation's duration and easing, scroll-scrubbed, triggered and pinned elements, and with `--frames <selector>` a frame strip of one interaction ([finding and studying references](reference-techniques.md#finding-and-studying-references)). Take timing, easing and choreography; never the code or the assets. Run it on your own build too: it shows the motion you actually shipped.
+
 ## Choosing the stack
 
 | Need | Use | Why |

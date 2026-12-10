@@ -35,6 +35,10 @@ Notice what is missing: the product itself doing something a visitor can recogni
 
 Start from what the product actually does and let it own the first frame: the object, the output, the before and after, the place, the person using it. Let structure come from the content's own shape. A process is a path; a comparison is a set of things side by side with the same measures; a material has a surface and an edge. Pick corner, border, and color decisions from that evidence and use them consistently. Read [craft-foundation.md](craft-foundation.md) for the direction contract.
 
+## Trends become defaults
+
+Trend roundups for 2026 agree that the bento grid has become the default SaaS layout, and that glass surfaces, bento sections and hard-shadow cards now arrive together on the same generated pages; interactive 3D is named as the next to be overused (Muzli, 2026). A trend is not a because. Use one only when its structure is the content's own shape: a bento for genuinely uneven, comparable items; 3D for a product that is spatial.
+
 ## Checking for it
 
 `node scripts/capture.mjs` flags most of these in the rendered DOM: pill shapes, card groups, kanban columns, eyebrow labels, status dots, stock SaaS hue families, dark-slate-plus-neon palettes, default typefaces, emoji, and em-dash density. See [visual-review-loop.md](visual-review-loop.md). The script cannot judge a hero kit or uniform section rhythm; look for those in the screenshots yourself.

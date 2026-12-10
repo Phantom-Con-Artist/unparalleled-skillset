@@ -4,9 +4,22 @@ Decide how the product will be seen before committing to a composition. Inventor
 
 ## Choose a credible route
 
-Use the project's own assets when they fit the concept. Author supporting imagery or models when tools, time, and the brief justify them. Use licensed contextual material honestly, without presenting an unrelated place or person as the client's. Build code-native diagrams, spatial explanations, and product interfaces when those communicate the truth better. Do not add a photo quota or ban code-native art simply because another skill does so.
+Use the project's own assets when they fit the concept. Author supporting imagery or models when tools, time, and the brief justify them. Use licensed contextual material honestly, without presenting an unrelated place or person as the client's. Build code-native diagrams, spatial explanations, and product interfaces when those communicate the truth better. Code-native means information graphics and real interfaces built from real data, not freehand drawings (see below).
 
 An ambitious brief deserves substantial authored material, not an empty page with a generic spinning object or a handful of flat pictograms. Conversely, generating a complex cinematic still does not prove that the actual interaction can be implemented. Label a still as a still, a prototype as a prototype, and an illustration as an illustration. Never hide missing business facts behind convincing visuals.
+
+## When no assets are supplied
+
+Many briefs arrive with no photographs, logo or illustration. Take the first route that works, in this order, and record which one in the direction or design record.
+
+1. **Ask for the two or three images that matter most** when a human can answer, naming each precisely ("the workbench from above with the tools laid out; the doors open at dusk"). Keep building meanwhile. In autonomous runs, list these requests in the hand-off.
+2. **Use real material that already exists:** the product's own interface rendered live (not a drawing of it), real numbers as charts, real places as maps from real geography (OpenStreetMap, with its attribution), the product's own words and names set as type, and any logo or mark on the client's existing pages.
+3. **Use licensed photography or art** when the session can browse and download. The Smithsonian, The Met, the Art Institute of Chicago and the Rijksmuseum publish public-domain works under CC0; Openverse and Wikimedia Commons give a licence per file; Unsplash and Pexels have their own licences. Record source, author and licence. A contextual photograph never claims to show the client's own place, people or product.
+4. **Generate imagery** when the session has an image model, following [image-generation-direction.md](image-generation-direction.md): one consistent visual world, prompts and files recorded, labelled as generated. Never generate documentary evidence such as a "team photo", a "customer", or a product that does not look like that.
+5. **Let type, colour and composition carry the page.** A page without pictures is a professional result: posters, book covers and the best typographic websites are made of type, scale, colour fields and space. Set the name or the number the page hinges on very large, use grounds from the palette, and give real content the room an image would have had.
+6. **Use honest placeholders** only when the design depends on an image the client must supply: a composed colour field at the real crop ratio, captioned with the subject ("Photograph: the doors at opening time, 3:2"), and listed in the hand-off.
+
+**Hand-drawn illustration is not a route.** Freehand SVG or CSS drawings of people, faces, hands, animals, food, objects, devices, buildings, landscapes and scenes, mascots, fake product screens, and decorative blobs and waves read as clip-art; one of them lowers the whole page. `capture.mjs` reports them as `drawn-illustration`, and a set of icons drawn at picture size (40–160 px, even inside buttons) as `icon-pictures`; neither counts as a visual in its coverage checks. SVG stays the right tool for logos you were given, icons used sparingly inside controls, information graphics whose every shape comes from real data or geometry (charts, maps, diagrams, timelines), and simple structure (rules, frames, a shape that is a product fact). Illustration becomes a route only when the user asks for it or the brand already has an illustration system; then follow that system, or generate it in one style.
 
 ## Keep assets in one world
 

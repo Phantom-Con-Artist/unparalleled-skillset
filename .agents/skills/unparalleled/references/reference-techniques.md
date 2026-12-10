@@ -10,6 +10,28 @@ Five award-level sites the maintainer named as the quality bar were studied on 2
 | isobath.vercel.app (developer tool) | Static HTML, GSAP 3.13 + ScrollTrigger + SplitText + MotionPath, Lenis 1.3, canvas contour field | SplitText line masks (`yPercent` 105–110, expo.out 1.1–1.3 s, stagger 0.08–0.1), hero fade/parallax on scrub, nav themed per band, generative contour graphics tied to the product metaphor |
 | sustainable-mocha.vercel.app (circular-goods brand) | Next.js, GSAP ScrollTrigger, Lenis, 58 `clamp()` sizes | Fluid type throughout, product-material photography, restrained motion |
 
+## Finding and studying references
+
+**Where to look, by what you need.** Pick the source from the technique a ranked need calls for, not from the category's look.
+
+| Source | Good for |
+| --- | --- |
+| [Awwwards](https://www.awwwards.com/) (jury-scored Sites of the Day and annual awards; the 2024 winners were Igloo Inc as site of the year, Immersive Garden as studio and Locomotive as agency) | Craft ceilings: motion, transitions, WebGL, type at scale. Each winner links to its studio, whose own case studies explain the decisions |
+| Siteinspire, Recent (formerly Godly), Land-book, One Page Love, Lapa Ninja | Editorial and typographic pages, experimental layouts, landing-page structure |
+| Mobbin, Refero | Shipped application screens and flows (for unparalleled-ui) |
+| Codrops demos | Techniques with working code: MIT-licensed unless a demo says otherwise; the demo itself may not be republished |
+| Print, signage, packaging and exhibition design | Ways out of web defaults entirely |
+
+**Measure, don't eyeball.** Studying means numbers you can reuse:
+
+- `node scripts/capture.mjs --url <reference> --out refs/<name> --viewports desktop,phone` gives type sizes, spacing, density, first-view coverage and motion counts.
+- `node scripts/inspect-motion.mjs --url <reference> --out refs/<name>-motion` lists the motion stack (GSAP and plugins, Lenis, page transitions, Three.js, Lottie, Rive, Spline, Framer, Webflow), every CSS and Web Animation with its duration and easing, the transitions and `element.animate()` calls as they start, what is scrubbed, triggered or pinned as you scroll, and whether reduced motion is honoured. Add `--frames <selector> --action hover|click|scroll` for a deterministic frame strip of one micro-interaction, laid out on a contact sheet.
+- A person can do the same by hand in Chrome DevTools: the Animations panel replays CSS animations, transitions, Web Animations and View Transitions at 10% or 25% speed and shows their timing (not `requestAnimationFrame` code); the Motion DevTools extension adds a keyframe timeline.
+
+**Write a technique card, then close the reference.** One card per technique: what it does, which need it would serve here, the measured numbers (sizes, durations, easing, stagger, scroll range), and what you will not take (its identity, layout, copy, palette, assets and code). Build from the cards. Designers copy features of examples they have seen, even when told not to (Jansson and Smith, 1991), so look at three or more references from different categories and keep none open while you build.
+
+**Respect the work.** Look at public pages at a normal pace, keep only screenshots and measurements, download no media, fonts or code for reuse, and use a licensed demo only under its licence and with credit.
+
 ## What they share (adopt)
 
 - **One clock.** Lenis runs on `gsap.ticker` with `lagSmoothing(0)`, duration 1.1–1.15 s, exponential ease-out.

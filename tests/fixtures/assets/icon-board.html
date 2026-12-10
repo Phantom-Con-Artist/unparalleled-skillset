@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Icon board</title>
+<style>
+  body { margin: 0; font: 18px/1.5 system-ui, sans-serif; background: #234a3f; color: #f3efe4; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 96px 160px; align-items: center; }
+  h1 { font-size: 96px; line-height: 1; margin: 0; }
+  .board { background: #1c3b33; border: 1px solid #5a7d72; padding: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .board button { background: none; border: 1px dashed #f2d64b; color: #f2d64b; padding: 16px; font: inherit; }
+  .board svg { width: 56px; height: 56px; display: block; margin: 0 auto 8px; }
+</style></head>
+<body>
+  <section class="hero">
+    <div><h1>Borrow the tool.</h1><p>Members borrow up to three tools for a week.</p></div>
+    <div class="board" id="board">
+      <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h12v4H3z"/><path d="M8 10v8"/></svg>Drill</button>
+      <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v4H4z"/><path d="M12 8v12"/></svg>Hammer</button>
+      <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h18l-3 6H6z"/></svg>Saw</button>
+      <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19l10-10"/><circle cx="17" cy="7" r="3"/></svg>Spanner</button>
+      <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v18M16 3v18M8 8h8M8 13h8"/></svg>Ladder</button>
+      <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10"/></svg>Tape</button>
+    </div>
+  </section>
+</body></html>

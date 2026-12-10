@@ -32,6 +32,24 @@ Add `--reduced-motion` for the motion-off pass. Narrow the set with `--viewports
 
 The report flags template tells it can measure in the rendered DOM: pill shapes, groups of similar framed cards, kanban columns, default typefaces, tiny tracked uppercase labels, ornamental status dots, stock SaaS hues and dark-slate-plus-neon palettes, emoji, em-dash density, horizontal overflow, runtime errors, stock/placeholder copy, repeated large section padding, repeated gradient surfaces, identical transform/opacity motion and continuous animations under reduced motion. Shape detections are neutral observations: pills, rounded forms and square edges are valid when the kit supports them. A documented product/task/brand rationale plus rendered functional/access checks can retain a shape without an explicit user exception. Each other flag requires an evidenced disposition: fix and retest, demonstrate a false positive, or cite the explicit user/brand requirement and verify functional/access behavior. A generic claim of intentionality is insufficient. The script cannot see composition, mood, or whether the page belongs to the product; that judgment is yours.
 
+## Rank before you fix
+
+After each capture round, list what you see and rank it before changing anything.
+
+| Severity | Means | Examples |
+| --- | --- | --- |
+| 4 | A floor is broken | Text below 4.5:1, the primary action missing on phones, content hidden when motion is off, an invented fact |
+| 3 | A top need is not served | The first view does not say what this is; a visitor cannot find the opening hours |
+| 2 | Distinction or restraint | A section that could belong to any site; three things competing in one view |
+| 1 | Polish | A spacing step off the scale, a widow, an easing that lands late |
+
+- **Fix from 4 down, and fix causes.** One missing type scale explains six line-height findings.
+- **Judge only what the captures and measurements show.** Without outside feedback, models rarely improve their own work and sometimes make it worse (Huang et al., 2024). Every finding points at evidence: a region ("phone, first view, headline block") or a measured number.
+- **One cause per change.** Recapture only the viewports it touches (`--viewports desktop,phone`); run the full set and reduced motion once at the end.
+- **Compare judgement calls blind.** Show the before and after captures unlabelled, in a random order, and keep the one that serves the need better. Models favour their own output when they can recognise it (Panickssery et al., 2024).
+- **Get a second look for disputed severities.** One rater's severity is noisy; Nielsen recommends the mean of three. For a disputed 3 or 4, ask a reviewer that did not build the page.
+- **Stop** when a round finds nothing above severity 1, or when two rounds in a row change nothing above 1.
+
 ## Two loops with different completion gates
 
 **Direction loop:** before full development of a new surface/overhaul, follow [design-collaboration.md](design-collaboration.md). Render design.html, self-review, show the current revision, incorporate feedback and repeat until the user approves or explicitly waives review. There is no quota of alternative designs. A technically clean design.html is not user approval. Do not stop iterating on a requested revision merely because a fixed number of rounds elapsed.

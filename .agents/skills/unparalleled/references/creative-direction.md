@@ -72,6 +72,11 @@ invent facts to fill space; if the facts run out, the section is shorter.
   space, set type, move.
 - Record findings in direction.md as techniques, never identity: "opens with the product working at full width,
   the headline as its caption", not "looks like <site>". Copy no layout, copy, palette or asset.
+- Where to look, how to measure a reference's type, space and motion (`capture.mjs`, `inspect-motion.mjs`) and how
+  to write a technique card: [reference techniques](reference-techniques.md#finding-and-studying-references).
+- **Close the references before you design.** Designers copy features of examples they have seen, even when told
+  not to (Jansson and Smith, 1991). Look at three or more from different categories, write what you learned as
+  technique cards in words, and build from the cards, never with a reference open beside the page.
 
 Without web access, skip the research and use the library below.
 
@@ -79,12 +84,16 @@ Then write five lines describing the page a capable model would build for this b
 structure, type, motion, voice. Include this skill's own habits (see the library's house-style list). You will
 compare captures against it.
 
-### 5. Three directions, at least one bold
+### 5. Directions sampled from the tail
 
-Three directions that serve the top three needs in different ways. For each: one sentence of idea, how it serves
-needs 1–3, and how it differs from the default. At least one must be bold: a decision a cautious designer would
-not risk (an unexpected opening, a palette structure the category never uses, type at a scale that dominates,
-the product's real object as the interface, a motion idea only this product could have).
+Write **five** directions for the top three needs. For each: one sentence of idea, how it serves needs 1–3, and a
+probability: how likely a capable model given this brief would be to produce it (0–1; your honest estimate). The
+step-4 default goes first, at its real probability. Keep the directions you rate **below 0.10** that still serve
+the top three needs and the floors; if none does, write five more from the unlikely end. Asking a model for a
+spread of options with their probabilities, then sampling the tail, roughly doubles the diversity of what it
+makes without costing quality (Zhang et al., Verbalized Sampling, 2025). A tail direction is bold by
+construction: an unexpected opening, a palette structure the category never uses, type at a scale that
+dominates, the product's real object as the interface, a motion idea only this product could have.
 
 Choose the **boldest direction that still serves the top needs and the floors**. Do not play safe: a safe page
 is the default, and the default is what this skill exists to beat. Restraint, calm and focus are qualities of a
@@ -95,7 +104,18 @@ does not fit, refine it toward the idea; never fix it by retreating to the defau
 Bold is not busy. A bold page makes a few strong decisions at full commitment and leaves generous space around
 them; clutter is a lack of decisions. (The human picks the direction in guided mode.)
 
-### 6. Decisions, each with a because
+**Build the risky decision first.** The decision the chosen direction depends on most (the unusual opening, the
+scale, the palette structure) goes into the first build pass at full commitment, and the first capture judges
+it before anything else depends on it. When it breaks a floor, refine it toward the idea: a larger crop, another
+scale, a scrim. After two refinements that still fail, move to the next tail direction, never back to the
+default.
+
+### 6. Decisions: think before you design
+
+Size every decision first ([think before you design](think-before-you-design.md)). The **identity** rows below
+(opening, palette structure, type voice, signature element, primary action placement, and any row a brand or user
+choice touches) get the full block: options including the default, For, Against as a pre-mortem, weigh, decide or
+ask. Every other row gets one line with its because.
 
 | Decision | Choice | Because (need # or fact) |
 | --- | --- | --- |
@@ -106,18 +126,24 @@ them; clutter is a lack of decisions. (The human picks the direction in guided m
 | Type voice and scale | | |
 | Section sequence (each section → the need it serves) | | |
 | Signature element (what only this product could have) | | |
-| Assets: what they are, how large, where | | |
+| Assets: supplied, real, licensed or generated, what each shows, how large, where; with none, how type and colour carry the page | | |
 | Motion signature ("this page moves like …", from how the product's real things move) and the families used | | |
 | Interaction (each answers a need: action, wayfinding, understanding, delight) | | |
 | Set piece: one choreographed moment (pinned or scrubbed) built from the signature element | | |
 | Words: the questions each section answers, and the facts it uses | | |
 | Primary action placement | | |
 
-A choice with no because is a habit. Remove it or find the reason.
+A choice with no because is a habit. Remove it or find the reason. When one of the four ask triggers is true (two
+top needs conflict with no fact to settle it, a missing fact would change an identity decision, the user's words
+point two ways, or the decision is hard to undo and rests on an assumption), ask; without anyone to ask, choose
+what is easiest to undo and record the assumption.
 
 ## The floors (fixed; never traded for style)
 
-1. **Truth.** No invented facts, products, prices, awards, reviews or numbers. Use the assets you were given.
+1. **Truth.** No invented facts, products, prices, awards, reviews or numbers. Use the assets you were given. A
+   drawing is not a stand-in for a missing photograph: with no assets, use real material, licensed or generated
+   imagery, or type and colour, and never hand-drawn SVG people, objects, scenes or devices
+   ([asset direction](../../unparalleled-website/references/asset-direction.md#when-no-assets-are-supplied)).
 2. **The user's and the brand's choices win.** A palette or type given in the brief or a brand document is used;
    record it as deliberate even when the audit flags it as a default.
 3. **Accessibility.** WCAG 2.2 AA; body text at 16 px or more on public pages; display type legible (stroke
@@ -160,7 +186,8 @@ A page is not done until it ships like a real site:
 
 ## The library (consult after step 6, never before)
 
-Every entry is an option. Using one needs a because from your needs or facts.
+Every entry is an option. Using one needs a because from your needs or facts. Entries you have just read are the
+ones you will copy; that is why the library comes after your own decisions.
 
 ### House-style watch
 
@@ -203,7 +230,8 @@ Measured across nine generated pages in three categories, eight used warm off-wh
 rust or ochre accent. Changing the accent does not escape it. Decide the structure first: coloured ground · true
 white with full-colour blocks · dark ground lit by the product · two-ink print · the product's material as
 ground · a data palette. Pure white is often right; tint only when the tint is a fact. The audit reports
-`house-palette`; the intent read always warns about it.
+`house-palette`; the intent read always warns about it. Once the structure and the product's pigment are known,
+the [palette library](palette-library.md) lists the partners Sanzo Wada chose for a colour close to that pigment.
 
 ### Category clichés
 
@@ -228,8 +256,10 @@ sites measured: [art direction and polish](art-direction-polish.md).
 
 ## The critique loop
 
-After each build pass, capture at 1440 and 390 (`capture.mjs`) and look at the images. Judge against **your own
-needs list**, top three first:
+After each build pass, capture at 1440 and 390 (`capture.mjs`) and look at the images. **Judge only what the
+captures and measurements show**, never your memory of the code: without outside feedback, models rarely improve
+their own work and sometimes make it worse (Huang et al., 2024). Judge against **your own needs list**, top three
+first:
 
 ```text
 Removed this loop: <what was taken out, and why it was not paying rent>
@@ -247,7 +277,16 @@ Floor: any floor broken → fix
 They describe the page; they are not the goal. Keep a flagged choice when a need or the brand explains it, and
 write the because.
 
-Start every loop by subtracting (art-direction-polish.md §1), then fix needs. Two loops minimum.
+Start every loop by subtracting (art-direction-polish.md §1), then **rank before you fix**: give each finding a
+severity (4 a floor broken, 3 a top need not served, 2 distinction or restraint, 1 polish), fix from 4 down, and
+fix causes, not symptoms (one missing type scale explains six line-height findings). Point at the region in the
+capture ("phone, first view, headline block"). When a fix is uncertain, compare the before and after captures
+unlabelled, in a random order, and keep the one that serves the need better; models favour their own latest
+output when they know which it is (Panickssery et al., 2024). The full method is in
+[visual review loop](../../unparalleled-website/references/visual-review-loop.md#rank-before-you-fix).
+
+Two loops minimum. **Stop** when a loop finds nothing above severity 1, or when two loops in a row change
+nothing above severity 1; more loops then only move pixels.
 
 Then a **neutral review**: a reviewer that did not build the page reads only the brief, the assets list and the
 captures, and scores eight criteria from 1–10 with one line of evidence each: first impression; art direction

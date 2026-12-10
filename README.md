@@ -111,6 +111,12 @@ npx github:Phantom-Con-Artist/unparalleled-skillset brandkit "<brief>" --name "P
 
 **Audit.** Rust compiled to WebAssembly: contrast (WCAG 2.2 + APCA), type scale fit, rhythm, color discipline, motion safety in CSS and JavaScript (Lenis, GSAP, Barba), static WCAG checks, copy clarity and negative space measured from screenshots. Same input, same report. [What it checks →](packages/audit/README.md)
 
+**Palette library.** Sanzo Wada's 348 colour combinations (1933–34) and 949 common colour names, measured. It finds the partners Wada chose for a colour close to your product's own, names colours in plain words, and maps a combination onto screen roles with every contrast pair measured: `node .agents/skills/unparalleled/scripts/palette-library.mjs for "#b5651d"`. [How the skills use it →](.agents/skills/unparalleled/references/palette-library.md)
+
+**Motion inspector.** Shows how a page moves: the libraries it runs, every animation's duration and easing, what is scrubbed, triggered or pinned as you scroll, and a frame strip of one interaction. Use it to learn from a reference's timing, or to check your own build: `node .agents/skills/unparalleled-website/scripts/inspect-motion.mjs --url <page> --out motion`.
+
+**Think before you design.** Every skill sizes its decisions first. Small ones are just made, visible ones get a line, and the few identity decisions get options (including the default), a case for, a case against written as a pre-mortem, and a weighing. The agent stops to ask only when a trigger it can point to is true. [The rule →](.agents/skills/unparalleled/references/think-before-you-design.md)
+
 ## Two skills, one design discipline
 
 | | Unparalleled Website | Unparalleled UI |

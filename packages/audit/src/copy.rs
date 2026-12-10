@@ -16,6 +16,9 @@ const BUZZ: &[&str] = &[
     "robust solution", "scalable solution", "end-to-end solution", "one-stop", "all-in-one platform", "magic", "magical", "blazing fast",
     "lightning fast", "10x", "superpower", "superpowers", "next level", "next-level", "take it to the next", "like never before",
     "boundless", "limitless", "visionary", "cutting edge", "mission-critical", "turnkey", "bleeding-edge", "future-proof",
+    // Patterns from Wikipedia's "Signs of AI writing" field guide (inflated significance, chatbot address).
+    "pivotal role", "crucial role", "vital role", "setting the stage", "indelible mark", "stands as a", "nestled",
+    "navigate the complexities", "look no further", "let's dive", "whether you're a", "ready to get started",
 ];
 
 const VAGUE_CTA: &[&str] = &["learn more", "click here", "read more", "submit", "get started", "start now", "discover more", "explore", "find out more", "more", "here", "go"];
@@ -161,6 +164,14 @@ pub fn audit(srcs: &[Source], out: &mut Vec<crate::a11y::Out>) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn chatbot_patterns_count_as_buzzwords() {
+        let html = "<html><head><title>X</title></head><body><h1>Our studio</h1><p>Nestled by the harbour, our library plays a pivotal role in the street. Look no further. Whether you're a beginner or a pro, let's dive in.</p></body></html>";
+        let mut out = Vec::new();
+        let s = audit(&[Source { path: "a.html", text: html }], &mut out);
+        assert!(s["pages"][0]["buzzwords"].as_u64().unwrap() >= 4, "{:?}", s);
+    }
+
     #[test]
     fn grades_and_buzzwords() {
         let html = "<html><head><title>X</title></head><body><h1>Unleash the ultimate next-gen platform</h1><p>Our revolutionary, cutting-edge solution seamlessly empowers teams!!! It is world-class.</p><a href=/x>Learn more</a><script>var seamless=1</script></body></html>";

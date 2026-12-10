@@ -1,6 +1,6 @@
 # 2D production pipeline
 
-Use for flat websites, working UI, diagrams, illustration and graphic motion. In hybrid work this is also the semantic/control layer around the scene. Begin with [framework-selection.md](framework-selection.md).
+Use for flat websites, working UI, diagrams, illustration and graphic motion. In hybrid work this is also the semantic/control layer around the scene. Illustration here means a style the user asked for or the brand already has; it is never a stand-in for missing photographs ([asset-direction.md](asset-direction.md#when-no-assets-are-supplied)). Begin with [framework-selection.md](framework-selection.md).
 
 1. **Define composition and meaning.** Identify the primary task/story, real content, focal relationships, reading order and accessible baseline. Distinguish code-native vectors, photography, generated imagery and motion deliverables. Preserve an explicit 2D constraint.
 2. **Prototype the decisive relationship.** Build the hardest layout/interaction with real content early. Use HTML/CSS for reading and controls, SVG for precise vectors, Canvas/PixiJS when graphical density or manipulation warrants it. Do not flatten readable text and controls into images.

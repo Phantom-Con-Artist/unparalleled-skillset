@@ -45,7 +45,7 @@ Parse the first word of the arguments as the command; the rest is the target or 
 Each step has an oracle; a failed oracle returns to the step.
 
 1. **INTAKE.** Prompt architect ([contract](references/prompt-architect.md)) runs `scripts/intent.mjs` on the raw words. In an existing codebase, `scripts/detect-design-system.mjs <root>` runs too; an established system makes every later step system-bound ([U9]). Oracle: explicit choices quoted; abstract words grounded or flagged.
-2. **DIRECTION** ([creative direction](references/creative-direction.md)), written in `direction.md` before any code: the job, the needs ranked in your own words, the product facts and the questions a visitor must have answered, research notes when you can browse (techniques, never identity), the default page to beat (including this skill's own habits), three directions that serve the top needs differently, and a decisions table where every choice has a because. Oracle: every decision row names a need or a fact; nothing is chosen from the library without a reason.
+2. **DIRECTION** ([creative direction](references/creative-direction.md)), written in `direction.md` before any code: the job, the needs ranked in your own words, the product facts and the questions a visitor must have answered, research notes when you can browse (techniques, never identity), the default page to beat (including this skill's own habits), five directions with probabilities, keeping those from the unlikely end that serve the top needs, and a decisions table sized by [think before you design](references/think-before-you-design.md) (identity rows carry For and Against). Oracle: every decision row names a need or a fact; nothing is chosen from the library without a reason.
 3. **PRODUCT AND REASONING.** product.md facts, then the [design reasoning ledger](references/design-reasoning.md): intent → color → contrast → brightness → type scale → rhythm → negative space → motion → voice. Engine numbers are starting points to beat, never answers; the typical palette is diagnostic only. Oracle: `node scripts/ledger-check.mjs` exits 0.
 4. **BRAND KIT** (guided mode, or when asked). `node scripts/brandkit.mjs` from the ledger; Color Intelligence certifies pairs.
 5. **BUILD** the decisions, inside the floors ([creative direction](references/creative-direction.md)). Space first: one focal point per view, three spacing levels, text on a grid with media allowed to break out edge to edge ([art direction and polish](references/art-direction-polish.md)). Provided images prepared (sized WebP or AVIF, srcset, lazy below the first view). Words that answer the visitor's questions with the facts. Motion from the product's own movement, varied across families, with one set piece. Finish with the ship list (meta, social preview, structured data, focus states).
@@ -58,11 +58,13 @@ Each step has an oracle; a failed oracle returns to the step.
 - **Design-system detector** (`scripts/detect-design-system.mjs <root> [--json]`): finds component libraries, token sources, themes, custom-property systems and generated or owned style files; verdict established, partial or none.
 - **Audit** (`scripts/audit.mjs`): Rust/WASM floor checks: WCAG 2.2 contrast and APCA, type scale fit, rhythm, tokens, motion safety (CSS and Lenis/GSAP/Barba), static WCAG on HTML, copy clarity, negative space and category-cliché palettes from screenshots and CSS.
 - **Color Intelligence Layer** (Python, MCP or CLI; `npm run color:setup`): certified role pairs for a palette you chose from product facts.
+- **Palette library** (`scripts/palette-library.mjs`, Node only): Sanzo Wada's 348 combinations and common colour names. Finds the partners Wada chose for a colour close to the product's pigment, names colours in plain words and adapts a combination to measured screen roles ([palette library](references/palette-library.md)).
 </engines>
 
 <invariants>
 [U1] The step order is fixed; autonomous mode trims records, never the direction or critique steps.
 [U8] Reason, then choose. A library entry, a recipe or a check result is never a reason by itself; the because is a need or a fact. Negative space is a floor (one focal point per view, clutter removed), and so are variety and colour range: subtracting clutter never removes boldness, scale or variety.
+[U10] Think before you design, adaptively ([think before you design](references/think-before-you-design.md)). Size every decision: small ones are decided, visible ones get one line, identity ones get options with the default, For, Against as a pre-mortem, weigh, then decide or ask. Ask only when a trigger you can point to is true; with nobody to ask, choose what is easiest to undo and record the assumption.
 [U2] Engine output is evidence, not authority. User choices, brand commitments and product facts override it.
 [U3] Never report an engine score as quality, confidence or a percentage.
 [U4] Reference sites teach techniques and quality bars. Never reproduce a reference's identity, layout, copy or assets.
@@ -74,6 +76,7 @@ Each step has an oracle; a failed oracle returns to the step.
 
 <references_just_in_time>
 - [existing-design-system.md](references/existing-design-system.md): detecting an existing design system, system-bound rules, proposals to the system's owners.
+- [think-before-you-design.md](references/think-before-you-design.md): sizing decisions, the For/Against block, when to stop and ask.
 - [creative-direction.md](references/creative-direction.md): the reasoning method (job, ranked needs, facts, default, directions, decisions with a because), the floors, the library (openings, sections, palette structures, clichés, house-style watch), the critique loop and neutral review.
 - [design-reasoning.md](references/design-reasoning.md): the ledger and its rules.
 - [prompt-architect.md](references/prompt-architect.md): the intake subagent contract.
