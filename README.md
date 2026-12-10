@@ -226,4 +226,17 @@ npm run check-contrast
 
 The repository contains the installer (`bin/`, `lib/`), standalone skills (`.agents/skills/`), Studio packages (`packages/`), and runnable examples (`examples/`). The website, its demo sites and the Color Engine research live in a separate repository, [unparalleled-site](https://github.com/Phantom-Con-Artist/unparalleled-site), so a clone of the skills stays small. Legacy unused layout fragments and retired catalog stubs have been removed; the examples remain illustrative, not universal design presets.
 
+## Community
+
+Issues and suggestions make this project better. Thank you to everyone who reads the code closely and takes the time to write.
+
+**Special thanks to [John Cox](https://github.com/jcc2010)**. He read the 1.4.0 release closely and suggested, in [issue #1](https://github.com/Phantom-Con-Artist/unparalleled-skillset/issues/1), that the skills:
+- respect an existing design system
+- make the audit's WebAssembly verifiable
+- slim the repository
+- document the prompt hook
+- list prerequisites up front
+
+Each suggestion is now part of the project: system-bound mode and `--manual-only` installs, a reproducible and checksummed audit build, a repository that clones about six times smaller, and clearer installation docs.
+
 [MIT License](LICENSE) · Created by [Subhradeep Sarkar](https://github.com/Phantom-Con-Artist)
