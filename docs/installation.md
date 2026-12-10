@@ -116,7 +116,7 @@ The hook adds context for design prompts. It does not replace the research-first
 
 Claude Code runs that command on **every prompt you submit in this project**. The script reads the prompt and looks for website words (landing page, website, hero, portfolio…) or application words (dashboard, table, form, settings, app…).
 
-- **No such word:** it prints nothing and exits. The prompt reaches the model unchanged.
+- **No such word**, or only a weak one with no design word (see below): it prints nothing and exits. The prompt reaches the model unchanged.
 - **A match:** it adds context to the prompt. The model sees the prompt plus a `<task_brief>` (the detected skill, scope, named stack, review waivers, constraints, vague adjectives to ground and open questions) and, when the core skill is installed, an `<intent_read>` (axes moved by the wording and starting type, spacing and motion parameters). To see the exact text for a prompt:
 
   ```bash
@@ -134,7 +134,7 @@ Measured on Node 24, Linux, 8-core laptop:
 
 The extra time is mostly loading the intent model. The script makes no network calls and writes no files.
 
-Matching is by keyword, so ordinary coding prompts can trigger it: "fix the SQL query that joins the orders table" matches *table*. If most of your prompts in a project are not design work, leave the hook off and name the skill when you need it.
+Matching is by keyword. To keep ordinary coding prompts quiet, a strong word fires on its own (landing page, website, hero, portfolio, dashboard, data table), but a weak word (table, form, settings, editor, app, console, workflow, admin) fires only together with a design word (design, UI, layout, screen, page, style, spacing, colour, responsive…). "Fix the SQL query that joins the orders table" and "update settings.json" stay silent, and "make the settings page easier to scan" fires. Keywords still miss some cases in both directions. If most of your prompts in a project are not design work, leave the hook off and name the skill when you need it.
 
 ### Remove it
 

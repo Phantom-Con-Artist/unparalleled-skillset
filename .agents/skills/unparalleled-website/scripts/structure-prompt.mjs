@@ -143,8 +143,16 @@ async function intentRead(text) {
   } catch { return null; }
 }
 
+// The hook runs on every prompt, so it fires only on interface work: a strong word on its own (landing page,
+// website, dashboard, data table…), or a weak word (table, form, settings, app, console…) together with a
+// design word. "Fix the SQL query that joins the orders table" stays silent.
+const STRONG = new Set(['landing', 'website', 'site', 'portfolio', 'hero', 'immersive', 'homepage', 'dashboard']);
+const strongSignal = [...websiteSignals, ...uiSignals].some(hit => STRONG.has(hit.label)) || /\bdata\s*tables?\b/i.test(prompt);
+const designWord = /\b(design|redesign|ui|ux|interface|screen|page|layout|look|looks|style|styling|restyle|visual|component|theme|typography|font|colou?rs?|palette|spacing|density|dense|polish|scan|readab\w*|accessib\w*|responsive|mobile|animation|motion|css|tailwind|mockup|wireframe|brand)\b/i.test(prompt);
+const interfaceWork = kind !== 'none' && (strongSignal || designWord);
+
 if (hook) {
-  if (kind === 'none') process.exit(0);
+  if (!interfaceWork) process.exit(0);
   const read = await intentRead(prompt);
   const context = `Unparalleled intake (generated from the user's prompt, not part of it). Use the matching skill and follow its INTAKE state: confirm or correct this brief, then DISCOVER read-only.\n${brief}${read ? `\n${read}` : ''}`;
   console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: context } }));

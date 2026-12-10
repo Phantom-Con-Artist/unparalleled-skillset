@@ -162,6 +162,22 @@ for (const skill of skills) {
     const other = hook('What is the capital of France?');
     assert.equal(other.status, 0);
     assert.equal(other.stdout, '');
+    // Everyday coding prompts that only share a word with interface work stay silent.
+    for (const prompt of [
+      'Fix the SQL query that joins the orders table',
+      'Add a console.log to debug the app crash on startup',
+      'Update settings.json so the GitHub workflow runs on tags',
+      'Write a migration that adds an admin flag to the users table',
+      'Why does the form submit handler throw a TypeError?'
+    ]) assert.equal(hook(prompt).stdout, '', prompt);
+    // Interface work still triggers, with a strong word alone or a weak word plus a design word.
+    for (const prompt of [
+      'Build a landing page for our coffee roastery',
+      'Make the settings page easier to scan',
+      'The data table on the orders screen is too dense',
+      'Design a signup form',
+      'Polish the inbox UI spacing'
+    ]) assert.match(hook(prompt).stdout, /task_brief/, prompt);
     assert.equal(spawnSync(process.execPath, [script, '--hook'], { input: 'not json', encoding: 'utf8' }).status, 0);
   });
 
