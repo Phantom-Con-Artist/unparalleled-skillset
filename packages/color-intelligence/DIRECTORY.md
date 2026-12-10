@@ -1,6 +1,6 @@
 # Repository Directory Map & Architectural Documentation
 
-The project now provides a **local alpha**: offline linear semantic inference, a source-provenanced SQLite palette catalog, and an official Python MCP SDK stdio server. See [LOCAL_ALPHA.md](docs/LOCAL_ALPHA.md) for the current runtime contract. The inventory below also contains historical research components.
+The project now provides a **local alpha**: offline linear semantic inference, a source-provenanced SQLite palette catalog, and an official Python MCP SDK stdio server. See [LOCAL_ALPHA.md](docs/LOCAL_ALPHA.md) for the current runtime contract. The inventory below also contains historical research components. The `research/` and `review_runs/` folders it lists now live in the `unparalleled-site` repository under `research/color-engine/`, so cloning the skills no longer downloads them.
 
 | Alpha component | Responsibility |
 | --- | --- |

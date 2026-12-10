@@ -1936,5 +1936,5 @@
   "inverse": "standardized palette features \u2192 ridge(alpha=10000) \u2192 caption SVD; uncalibrated",
   "inverse_validation": "Alpha selected on validation caption-SVD cosine; not a human-validated aesthetic classifier.",
   "inverse_alpha": 10000,
-  "evaluation_report": "review_runs/20261103-token-conditioning/REPORT.md"
+  "evaluation_report": "unparalleled-site: research/color-engine/review_runs/20261103-token-conditioning/REPORT.md"
 }

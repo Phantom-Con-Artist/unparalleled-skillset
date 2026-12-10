@@ -24,14 +24,14 @@ unparalleled-skillset/
 │   │   ├── training/intent/         intent model training, lexicon, held-out evaluation set
 │   │   ├── training/legacy/         v1/v2 aesthetic classifiers (research only)
 │   │   ├── data/pat/                PAT caption→palette dataset (MIT)
-│   │   ├── research/, review_runs/  reports and evidence from the Color Engine research
 │   │   └── tests/
 │   └── studio-*/                    Studio: in-browser review and edit requests for agents
 ├── lib/, bin/                       npm CLI: install, setup, doctor, update, hook, studio, intent, audit, brandkit, ledger, color
 ├── scripts/                         repo tooling: sync-skills, build-audit, sync-intent-model, setup-color-intelligence
 ├── tests/                           node --test suites (installer, CLI, contracts, engines, studio)
-├── examples/                        demo design records (ui, website, studio)
-└── site/                            the Unparalleled website and demo apps (workspace)
+└── examples/                        demo design records (ui, website, studio)
+
+The website, the demo sites and the Color Engine research are in the separate unparalleled-site repository.
 ```
 
 ## The pipeline an agent follows

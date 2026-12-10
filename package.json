@@ -58,7 +58,6 @@
     "packages/color-intelligence/training/README.md"
   ],
   "workspaces": [
-    "site",
     "packages/*"
   ],
   "scripts": {
@@ -77,15 +76,6 @@
     "test:color": "node scripts/sync-intent-model.mjs && packages/color-intelligence/.venv/bin/python -m unittest discover -s packages/color-intelligence/tests",
     "prepack": "npm run validate-all",
     "prepublishOnly": "npm test && npm run validate-all && npm run check-contrast",
-    "site:dev": "node site/scripts/dev.mjs",
-    "site:deploy": "npm run site:build && npm run deploy -w site",
-    "pottery:dev": "npm --prefix site/apps/poterie-celeste run dev",
-    "pottery:build": "npm --prefix site/apps/poterie-celeste run build",
-    "site:build": "node site/scripts/build.mjs",
-    "site:preview": "npm run site:build && npm run dev -w site",
-    "home:dev": "npm --prefix site/apps/unparalleled run dev",
-    "quantum:dev": "npm --prefix site/apps/soveriegn-quantum run dev",
-    "quantum:build": "npm --prefix site/apps/soveriegn-quantum run build",
     "skills:sync": "node scripts/sync-skills.mjs",
     "audit": "node .agents/skills/unparalleled/scripts/audit.mjs",
     "audit:build": "node scripts/build-audit.mjs",

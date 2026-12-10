@@ -14,7 +14,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 let playwright;
 try { playwright = createRequire(path.join(process.env.XDG_CACHE_HOME || path.join(os.homedir(), '.cache'), 'unparalleled/playwright/package.json')).resolve('playwright'); } catch { /* optional tool */ }
 let vite;
-try { vite = createRequire(path.join(root, 'site/package.json')).resolve('vite'); } catch { /* legacy site tooling is optional */ }
+try { vite = createRequire(path.join(root, 'package.json')).resolve('vite'); } catch { /* optional: npm install --no-save vite */ }
 const browserOptions = { skip: !playwright && 'Install the existing skill browser tooling to run browser integration tests.' };
 async function temp(t) { const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'studio-browser-')); t.after(() => fs.rm(dir, { recursive: true, force: true })); return dir; }
 
@@ -71,7 +71,7 @@ test('browser selection, live inspection, source editing, review, undo and engin
   assert.deepEqual(errors, []);
 });
 
-test('Vite adapter attaches only during serve, protects runtime credentials, and leaves production HTML clean', { skip: (!vite || !playwright) && 'Existing Vite and browser tools are required.' }, async t => {
+test('Vite adapter attaches only during serve, protects runtime credentials, and leaves production HTML clean', { skip: (!vite || !playwright) && 'Needs Vite and the browser tooling: npm install --no-save vite' }, async t => {
   const dir = await temp(t);
   await fs.writeFile(path.join(dir, 'index.html'), '<!doctype html><html><body><h1>Vite integration</h1><script type="module" src="/main.js"></script></body></html>');
   await fs.writeFile(path.join(dir, 'main.js'), 'document.body.dataset.loaded = "yes";');

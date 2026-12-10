@@ -50,16 +50,10 @@ Thumbs.db
 .agents/unparalleled/
 *.tgz
 
-# Generated Pages output (npm run site:build) and local tool state
-site/public/
-site/apps/*/public/draco/
+# Local tool state
 .wrangler/
 .impeccable/
 **/.impeccable/
-
-# Soveriegn Quantum: generated texture maps (rebuild with textures/gen_textures.py) and Blender backups
-site/design/soveriegn-quantum/textures/*.png
-*.blend1
 
 # Local promo film workspace (captures, renders, Remotion project)
 /promo/

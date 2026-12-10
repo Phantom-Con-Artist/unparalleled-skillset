@@ -28,7 +28,7 @@ color-intelligence-mcp
 
 Outputs include explicit word interpretations, actual color roles, usage-scoped WCAG/APCA checks, color changes, unresolved constraints, CSS and an uncalibrated semantic similarity score. Locked colors are preserved; infeasible requests are reported. The catalog distinguishes project presets, adapted source themes and client-attested human reviews. No bundled palette has an independent human aesthetic approval.
 
-See the [local alpha guide](./docs/LOCAL_ALPHA.md) for MCP configuration, tools, review policy and limitations, and the [alpha evaluation report](./review_runs/20261103-local-alpha/REPORT.md) for reproducible evidence. Existing scientific APIs remain available below.
+See the [local alpha guide](./docs/LOCAL_ALPHA.md) for MCP configuration, tools, review policy and limitations, and the alpha evaluation report (in the `unparalleled-site` repository, `research/color-engine/review_runs/20261103-local-alpha/REPORT.md`) for reproducible evidence. Existing scientific APIs remain available below.
 
 ## Overview
 
@@ -134,7 +134,7 @@ The table reproduces stored metrics for each experiment. The legacy `ScientificC
 
 V2 explores text embeddings, programmatic weak supervision, classifier chains, and diverse exemplar selection. Evaluation against generated labels measures agreement with those labels; independent human assessment of palette aesthetics remains outstanding.
 
-The [V1 report](./research/reports/model_evaluation_v1.md), [V2 report](./research/reports/model_evaluation_v2.md), and stored charts are historical artifacts. Their original improvement claims should be read with the evaluation limitations above. New pipeline runs preserve published artifacts and save their outputs in separate directories.
+The V1 report (in the `unparalleled-site` repository, `research/color-engine/research/reports/model_evaluation_v1.md`), V2 report (in the `unparalleled-site` repository, `research/color-engine/research/reports/model_evaluation_v2.md`), and stored charts are historical artifacts. Their original improvement claims should be read with the evaluation limitations above. New pipeline runs preserve published artifacts and save their outputs in separate directories.
 
 ## Agent integration
 
@@ -167,22 +167,22 @@ python3 -m pip install '.[research]'
 python3 -m unittest discover -s tests -v
 ```
 
-The [agent review report](./review_runs/20261103-agent-first/REPORT.md) includes before-and-after measurements, test logs, and remaining limitations.
+The agent review report (in the `unparalleled-site` repository, `research/color-engine/review_runs/20261103-agent-first/REPORT.md`) includes before-and-after measurements, test logs, and remaining limitations.
 
 ## Token-conditioned palette research
-The [research study](./review_runs/20261103-token-conditioning/REPORT.md) evaluates weighted-token generation, graph propagation, neural models, similarity scores, and contrast constraints against fixed baselines. The exploratory graph and neural prototypes remain research-only. The alpha promotes the evaluated ridge generator and adds a provisional linear inverse encoder; see the [alpha report](./review_runs/20261103-local-alpha/REPORT.md) for the current evidence.
+The research study (in the `unparalleled-site` repository, `research/color-engine/review_runs/20261103-token-conditioning/REPORT.md`) evaluates weighted-token generation, graph propagation, neural models, similarity scores, and contrast constraints against fixed baselines. The exploratory graph and neural prototypes remain research-only. The alpha promotes the evaluated ridge generator and adds a provisional linear inverse encoder; see the alpha report (in the `unparalleled-site` repository, `research/color-engine/review_runs/20261103-local-alpha/REPORT.md`) for the current evidence.
 
 ## Documentation
 
 - [Local MCP alpha and curation workflow](./docs/LOCAL_ALPHA.md)
-- [Alpha evaluation evidence](./review_runs/20261103-local-alpha/REPORT.md)
+- Alpha evaluation evidence (in the `unparalleled-site` repository, `research/color-engine/review_runs/20261103-local-alpha/REPORT.md`)
 - [Agent API and tool integration](./docs/AGENT_API.md)
 - [Repository directory map](./DIRECTORY.md)
-- [Foundational research and equations](./research/reports/color_engine_research.md)
-- [Color theory and palette generation](./research/reports/color_theory_and_generators.md)
-- [Architecture and JSON specification](./research/reports/color_engine_spec.md)
-- [V1 model evaluation](./research/reports/model_evaluation_v1.md)
-- [V2 model evaluation and ablation benchmarks](./research/reports/model_evaluation_v2.md)
+- Foundational research and equations (in the `unparalleled-site` repository, `research/color-engine/research/reports/color_engine_research.md`)
+- Color theory and palette generation (in the `unparalleled-site` repository, `research/color-engine/research/reports/color_theory_and_generators.md`)
+- Architecture and JSON specification (in the `unparalleled-site` repository, `research/color-engine/research/reports/color_engine_spec.md`)
+- V1 model evaluation (in the `unparalleled-site` repository, `research/color-engine/research/reports/model_evaluation_v1.md`)
+- V2 model evaluation and ablation benchmarks (in the `unparalleled-site` repository, `research/color-engine/research/reports/model_evaluation_v2.md`)
 
 ## License
 

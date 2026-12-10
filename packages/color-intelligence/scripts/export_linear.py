@@ -39,6 +39,6 @@ manifest = {'version': 'pat-ridge-1', 'vocabulary': {k: int(v) for k, v in space
             'inverse': f"standardized palette features → ridge(alpha={selection['selected_alpha']}) → caption SVD; uncalibrated",
             'inverse_validation': 'Alpha selected on validation caption-SVD cosine; not a human-validated aesthetic classifier.',
             'inverse_alpha': selection['selected_alpha'],
-            'evaluation_report': 'review_runs/20261103-token-conditioning/REPORT.md'}
+            'evaluation_report': 'unparalleled-site: research/color-engine/review_runs/20261103-token-conditioning/REPORT.md'}
 (out / 'linear_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
 print(json.dumps({'export_max_abs_error': error, 'terms': len(manifest['vocabulary']), 'weights': list(w.shape), 'inverse': list(inv_w.shape)}))

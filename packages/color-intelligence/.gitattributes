@@ -1,2 +1,0 @@
-# Preserve captured diagnostic output verbatim, including trailing spaces.
-review_runs/**/logs/*.log -whitespace
