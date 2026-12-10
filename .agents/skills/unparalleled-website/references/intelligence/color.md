@@ -22,17 +22,18 @@ Install once per machine from the repository root: `npm run color:setup` (create
 | --- | --- |
 | `mcp` | Tools `vocabulary`, `generate_palette`, `analyze_palette`, `search_palettes`, `export_palette`. |
 | `cli` | `packages/color-intelligence/.venv/bin/color-intelligence generate '<brief>' --theme light --tokens '{"calm":2,"archival":1}'` (JSON on stdout). Installed elsewhere: `color-intelligence` on PATH. |
-| `fallback` | Neither is available. Derive roles by hand in OKLCH, measure every pair with `node scripts/check-contrast.mjs --pairs <file>`, and use `node scripts/score-palette.mjs --input <file>` for local diagnostics (luminance range, saturation, hue spread; not a harmony formula). Emit CSS with `node scripts/generate-tokens.mjs`. Record `fallback_reason`. |
+| `fallback` | Neither is available. Use the palette library (Node only) for partners and roles, or derive roles by hand in OKLCH, measure every pair with `node scripts/check-contrast.mjs --pairs <file>`, and use `node scripts/score-palette.mjs --input <file>` for local diagnostics (luminance range, saturation, hue spread; not a harmony formula). Emit CSS with `node scripts/generate-tokens.mjs`. Record `fallback_reason`. |
 
 Procedure:
 
 1. **Translate personality into terms.** Read `vocabulary` (or `color://vocabulary`) for each trait from brand-personality. Keep only supported terms; note each term's `limitation`. Weight them (`{"calm": 2, "precise": 1}`). Words with no color meaning ("premium", "modern") are not terms; ground them in other disciplines.
 2. **Lock what is not negotiable.** Existing brand colors and explicit user colors go in `locked_roles` (for example `{"brand": "#0B5D3B"}`). Locked roles are never changed.
-3. **Generate with real typography.** Call `generate_palette` with `tokens` (or `brief`), the chosen `theme`, the body `font_size_px` and `font_weight` from typography (re-run after typography is set), `level` `AA` (or `AAA` when the audience needs it) and `apca: true`.
-4. **Read the result, not just the swatches.** `status` must not be `infeasible`. Read `changes` (what repair altered), `unresolved` and `certificate.audits`. The certificate covers only its declared pairs: body on canvas and surface, brand and accent as non-text on canvas, on-brand text on brand.
-5. **Compare against the catalog.** `search_palettes` with the same terms shows curated presets for the vocabulary. Use them as comparisons, not as answers. None has an independent human aesthetic approval.
-6. **Extend to the full role set.** Add status, focus, selection, secondary text and border roles in OKLCH, then call `analyze_palette` with every real pairing as `usages` (`{"role","foreground","background","kind":"text"|"non_text","font_size_px","font_weight"}`). Apply a proposed foreground only to its declared role and background, then re-run.
-7. **Save evidence.** Write the raw JSON responses to a file (for example `color/generate.json`, `color/analyze.json`) and cite it as `design.color_intelligence.evidence`. Never call `record_aesthetic_review` with `actor: "human"` unless an identified person gave that judgment.
+3. **Find tested partners for the source pigment.** Once a pigment comes from the product, `node ../unparalleled/scripts/palette-library.mjs for <hex>` lists Sanzo Wada's combinations (1933–34) that contain a colour close to it, and `adapt <number> --theme light|dark` maps one onto roles with every pair measured. It runs without Python. Use it after the source pigment is known, never instead of it, and cite the combination ([palette library](../../../unparalleled/references/palette-library.md)).
+4. **Generate with real typography.** Call `generate_palette` with `tokens` (or `brief`), the chosen `theme`, the body `font_size_px` and `font_weight` from typography (re-run after typography is set), `level` `AA` (or `AAA` when the audience needs it) and `apca: true`.
+5. **Read the result, not just the swatches.** `status` must not be `infeasible`. Read `changes` (what repair altered), `unresolved` and `certificate.audits`. The certificate covers only its declared pairs: body on canvas and surface, brand and accent as non-text on canvas, on-brand text on brand.
+6. **Compare against the catalog.** `search_palettes` with the same terms shows curated presets for the vocabulary. Use them as comparisons, not as answers. None has an independent human aesthetic approval.
+7. **Extend to the full role set.** Add status, focus, selection, secondary text and border roles in OKLCH, then call `analyze_palette` with every real pairing as `usages` (`{"role","foreground","background","kind":"text"|"non_text","font_size_px","font_weight"}`). Apply a proposed foreground only to its declared role and background, then re-run.
+8. **Save evidence.** Write the raw JSON responses to a file (for example `color/generate.json`, `color/analyze.json`) and cite it as `design.color_intelligence.evidence`. Never call `record_aesthetic_review` with `actor: "human"` unless an identified person gave that judgment.
 
 Similarity scores from the engine are **uncalibrated affinities**. Do not report them as confidence, quality or a percentage match.
 
@@ -54,6 +55,7 @@ Links: [sources.md](sources.md#color).
 ## Allowed practice
 
 - Pigments traced to a named source in product.md or brand personality, written as **source → role → reason**.
+- A historical combination (for example a Wada combination) adapted to roles, when it contains or partners the product's own pigment, with its number and the adaptation recorded.
 - OKLCH for authoring ramps and adjusting lightness/chroma at constant hue; hex or `rgb()` emitted for measured pairs.
 - Three token levels: source pigments, semantic roles, component aliases.
 - A restrained count of chromatic roles when content needs few signals, or a broader palette when the product genuinely has many categories (data, wayfinding). Count follows information needs.

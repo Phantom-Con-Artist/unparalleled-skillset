@@ -203,7 +203,8 @@ Measured across nine generated pages in three categories, eight used warm off-wh
 rust or ochre accent. Changing the accent does not escape it. Decide the structure first: coloured ground · true
 white with full-colour blocks · dark ground lit by the product · two-ink print · the product's material as
 ground · a data palette. Pure white is often right; tint only when the tint is a fact. The audit reports
-`house-palette`; the intent read always warns about it.
+`house-palette`; the intent read always warns about it. Once the structure and the product's pigment are known,
+the [palette library](palette-library.md) lists the partners Sanzo Wada chose for a colour close to that pigment.
 
 ### Category clichés
 

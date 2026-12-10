@@ -58,6 +58,7 @@ Each step has an oracle; a failed oracle returns to the step.
 - **Design-system detector** (`scripts/detect-design-system.mjs <root> [--json]`): finds component libraries, token sources, themes, custom-property systems and generated or owned style files; verdict established, partial or none.
 - **Audit** (`scripts/audit.mjs`): Rust/WASM floor checks: WCAG 2.2 contrast and APCA, type scale fit, rhythm, tokens, motion safety (CSS and Lenis/GSAP/Barba), static WCAG on HTML, copy clarity, negative space and category-cliché palettes from screenshots and CSS.
 - **Color Intelligence Layer** (Python, MCP or CLI; `npm run color:setup`): certified role pairs for a palette you chose from product facts.
+- **Palette library** (`scripts/palette-library.mjs`, Node only): Sanzo Wada's 348 combinations and common colour names. Finds the partners Wada chose for a colour close to the product's pigment, names colours in plain words and adapts a combination to measured screen roles ([palette library](references/palette-library.md)).
 </engines>
 
 <invariants>
