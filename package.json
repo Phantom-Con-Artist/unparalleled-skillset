@@ -42,6 +42,7 @@
     "docs/installation.md",
     "guides",
     "assets",
+    "!assets/showcase/**",
     "CHANGELOG.md",
     ".agents/shared",
     "packages/audit/Cargo.toml",
@@ -112,7 +113,7 @@
     "type": "git",
     "url": "git+https://github.com/Phantom-Con-Artist/unparalleled-skillset.git"
   },
-  "homepage": "https://github.com/Phantom-Con-Artist/unparalleled-skillset#readme",
+  "homepage": "https://unparalleled.pages.dev",
   "bugs": {
     "url": "https://github.com/Phantom-Con-Artist/unparalleled-skillset/issues"
   },
